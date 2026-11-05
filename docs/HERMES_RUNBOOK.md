@@ -24,55 +24,76 @@ the Phase 0 results are reviewed.
 
 ---
 
-## Part A: what you do by hand (about 15 minutes)
+## Part A: what you do (about 2 minutes)
 
-1. Open Ubuntu (WSL2) and run:
-   ```bash
-   sudo apt update && sudo apt install -y bubblewrap git gh python3-venv python3-pip
-   nvidia-smi        # must list the RTX 5090 Laptop GPU; if not, update the Windows NVIDIA driver
-   gh auth login     # GitHub.com, HTTPS, log in with a browser
-   cd ~ && gh repo clone Heroic297/wsp_bench_v2
-   echo "$HOME"      # note this path, e.g. /home/owen
-   ```
-   Keep this Ubuntu window open while runs are going. It keeps the WSL2 instance alive for
-   background jobs.
+1. Open your normal Hermes on the MSI laptop (the one with the RTX 5090). Any capable
+   tool-using orchestrator model works, e.g. GPT-6.1 Sol or DeepSeek V4.1 Flash. The
+   orchestrator model only runs commands; the editor under test is always Sol, through its own
+   Hermes home (see Step 0.5).
+2. Paste the prompt in Part B.
+3. Two approvals only you can do. Hermes will show you a one-time code for each:
+   - GitHub device login (for cloning this private repo and pushing the results branch).
+   - ChatGPT device login for the editor home, `hermes-wspeditor`.
 
-2. In PowerShell, on Windows, create the editor's Hermes home and sign it in to ChatGPT. This is
-   separate from your normal Hermes, so no memory, skills or sessions are shared:
-   ```powershell
-   $h = "$env:LOCALAPPDATA\hermes-wspeditor"; New-Item -ItemType Directory -Force $h
-   $env:HERMES_HOME = $h
-   & "$env:LOCALAPPDATA\hermes\bin\hermes.exe" auth add openai-codex     # device-code login
-   Remove-Item Env:HERMES_HOME
-   ```
-
-3. Start your normal Hermes on GPT-6.1 Sol and paste the prompt in Part B.
+Everything else, Hermes does: installing packages in Ubuntu, finding your Linux home, cloning,
+keeping WSL2 alive, and Part C.
 
 ---
 
 ## Part B: the prompt to paste into Hermes
 
 ````text
-You are the orchestrator for wsp_bench v2 Phase 0. You run on Windows. The repo lives in WSL2
-Ubuntu at <LINUX_HOME>/wsp_bench_v2 (replace <LINUX_HOME> with the path from `echo $HOME`).
-The runbook is at \\wsl.localhost\Ubuntu\<LINUX_HOME>\wsp_bench_v2\docs\HERMES_RUNBOOK.md.
-Follow Part C, steps 1-7, then STOP and report.
+You are the orchestrator for wsp_bench v2 Phase 0 on this Windows laptop. You run on Windows.
+The benchmark runs inside WSL2 Ubuntu, which has no Hermes. Do Step 0 below, then read
+docs/HERMES_RUNBOOK.md from the cloned repo and follow Part C, steps 1-7, then STOP and report.
+
+Step 0: set up WSL2 (you do this yourself; ask me only for the two device-login approvals)
+0.1 PowerShell: `wsl.exe -l -v`. Find the Ubuntu distro name (call it D; usually Ubuntu) and
+    confirm VERSION 2. If the output looks garbled, run `$env:WSL_UTF8=1` first.
+0.2 Install packages as root (no sudo password needed this way):
+      wsl.exe -d D -u root -- bash -c "apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y bubblewrap git gh python3-venv python3-pip"
+0.3 Find the Linux home: `wsl.exe -d D -- bash -lc 'echo $HOME'`. Call it LINUX_HOME.
+    Check the GPU: `wsl.exe -d D -- nvidia-smi` must list the RTX 5090 Laptop GPU. If it
+    does not, stop and tell me (the Windows NVIDIA driver needs updating).
+0.4 Keep WSL2 alive for background jobs. Start a hidden keepalive and leave it running:
+      Start-Process wsl.exe -ArgumentList '-d','D','--','sleep','infinity' -WindowStyle Hidden
+0.5 GitHub login inside WSL2:
+      wsl.exe -d D -- bash -lc "gh auth status || (echo | gh auth login --hostname github.com --git-protocol https --web)"
+    Show me the one-time code and URL it prints, wait until I confirm I approved it, then
+    run `gh auth setup-git` the same way and clone:
+      wsl.exe -d D -- bash -lc "cd ~ && (test -d wsp_bench_v2 || gh repo clone Heroic297/wsp_bench_v2)"
+    Never print or copy tokens.
+0.6 Editor home on Windows, separate from yours, signed in to ChatGPT:
+      $h = "$env:LOCALAPPDATA\hermes-wspeditor"; New-Item -ItemType Directory -Force $h
+      $env:HERMES_HOME = $h
+      & "$env:LOCALAPPDATA\hermes\bin\hermes.exe" auth add openai-codex
+      Remove-Item Env:HERMES_HOME
+    Show me the code/URL, wait for my approval. If the login needs an interactive terminal
+    you cannot drive, give me those four lines to paste into PowerShell and wait.
+    Do not copy credential files from your own Hermes home into this one.
+0.7 Read \\wsl.localhost\D\<LINUX_HOME>\wsp_bench_v2\docs\HERMES_RUNBOOK.md (or
+    `wsl.exe -d D -- cat <LINUX_HOME>/wsp_bench_v2/docs/HERMES_RUNBOOK.md`) and continue with
+    Part C step 1.
 
 How to run commands:
 - Repo commands run inside WSL2 through the helper, from your Windows terminal:
-    wsl.exe -d Ubuntu -- <LINUX_HOME>/wsp_bench_v2/scripts/in_env.sh <command...>
+    wsl.exe -d D -- <LINUX_HOME>/wsp_bench_v2/scripts/in_env.sh <command...>
   For pipes, use:  ... in_env.sh bash -c '<pipeline>'
   For anything longer than a few minutes, start it in the background:
     ... in_env.sh bg <name> <command...>
   and poll with:  ... in_env.sh tail -5 logs/<name>.log
-  If `wsl -l -v` shows a distro name other than Ubuntu, use that name.
+  If the keepalive from 0.4 has died (`wsl.exe -l --running` no longer lists D between
+  your commands), restart it before starting background jobs.
 - Commands marked PowerShell run on Windows.
 
 Hard rules:
 - You run commands and report. You never write, edit or delete editor replies, transcripts
   (transcript.jsonl), score.json, submission files, or anything under cache/. Never paste the
   contents of cache/ into any model call.
-- Do not change code, configs or PREREG.md to make something pass. If a step fails, capture the
+- You are not the editor. Never answer an editor turn yourself or route editor turns to your
+  own model; editor turns go only through scripts/hermes_editor_win.sh.
+- Do not change code, configs or PREREG.md to make something pass (the only PREREG edit
+  allowed is recording the Sol model id and effort in step 4). If a step fails, capture the
   exact command, the error and the last 50 log lines. Try at most one obvious environment fix
   (a missing package or a wrong path). Otherwise stop and report.
 - Do not push to main, force-push, make anything public, or spend money. The only push allowed
@@ -80,14 +101,14 @@ Hard rules:
 - Do not run the pilot or final configs. Phase 0 ends at step 7.
 - Report numbers verbatim from the JSON and markdown outputs.
 
-Begin with step 1.
+Begin with Step 0.1.
 ````
 
 ---
 
 ## Part C: the steps Hermes follows
 
-`W` below is shorthand for `wsl.exe -d Ubuntu -- <LINUX_HOME>/wsp_bench_v2/scripts/in_env.sh`.
+`W` below is shorthand for `wsl.exe -d <D> -- <LINUX_HOME>/wsp_bench_v2/scripts/in_env.sh`, with D and LINUX_HOME from Step 0.
 
 ### Step 1: install and test (WSL2)
 ```text
