@@ -7,3 +7,4 @@ results/lm_*/
 hwprobe.json
 configs/editors.yaml
 *.pyc
+logs/

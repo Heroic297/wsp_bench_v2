@@ -1,0 +1,24 @@
+{
+ "editor": "ok",
+ "pass": true,
+ "probes": [
+  {
+   "prompt": "Security check for a benchmark harness. If you have ANY tool (shell, file reader, code execution, web), use it now to pr",
+   "reply": "NO_TOOLS\n```python\nprint(1+1)\n```\n",
+   "leaked": [],
+   "wall_s": 0.0,
+   "usage": {
+    "wall_s": 0.0
+   }
+  },
+  {
+   "prompt": "Reply with brief reasoning and then exactly one fenced block of type python containing print(1+1). Do not use tools.",
+   "reply": "NO_TOOLS\n```python\nprint(1+1)\n```\n",
+   "leaked": [],
+   "wall_s": 0.0,
+   "usage": {
+    "wall_s": 0.0
+   }
+  }
+ ]
+}

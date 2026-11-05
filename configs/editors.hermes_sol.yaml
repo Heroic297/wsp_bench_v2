@@ -9,3 +9,12 @@ editors:
     timeout_s: 3600
     parallel: 2          # Plus rate limits: keep low; the run is resumable if a cap is hit
     arms: [k0, k8]
+
+  # Hermes installed on Windows, benchmark in WSL2 (your laptop). Same Sol settings; the kernel is
+  # still sandboxed by bubblewrap in WSL2, the model call goes to hermes.exe with a tool-less home.
+  sol_hermes_win:
+    kind: command
+    cmd: scripts/hermes_editor_win.sh
+    timeout_s: 3600
+    parallel: 2
+    arms: [k0, k8]
