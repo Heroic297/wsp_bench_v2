@@ -1,0 +1,77 @@
+# Copy to configs/editors.yaml and fill in. API keys are read from environment variables only.
+# Turn OFF provider-side tools (code interpreter, web search, file search) for every editor:
+# all actions must go through the harness blocks so tool access is identical.
+# "arms" limits which arms an editor runs (e.g. scripted-only k96/k384 are skipped for LLMs).
+editors:
+  # ---- scripted references (free, run on every arm)
+  noop: {kind: scripted}
+  oracle: {kind: scripted}
+  random_search: {kind: scripted}
+  es: {kind: scripted}
+  structured_search: {kind: scripted}
+  heuristic_suite: {kind: scripted}
+  grad_matched: {kind: scripted}
+  grad_full: {kind: scripted}
+
+  # ---- contenders (examples; check model ids and endpoints on your accounts before use)
+  gpt_6_astra:
+    kind: openai_compat
+    base_url: https://api.openai.com/v1
+    model: gpt-6-astra              # verify exact id
+    api_key_env: OPENAI_API_KEY
+    reasoning_effort: high
+    max_tokens: 16000
+    parallel: 2
+    arms: [k0, k8, k24, dsl_k8]
+  gpt_6_1_sol:
+    kind: openai_compat
+    model: gpt-6.1-sol
+    api_key_env: OPENAI_API_KEY
+    reasoning_effort: high
+    max_tokens: 16000
+    arms: [k0, k8, k24, dsl_k8]
+  gpt_6_1_terra:
+    kind: openai_compat
+    model: gpt-6.1-terra
+    api_key_env: OPENAI_API_KEY
+    reasoning_effort: high
+    max_tokens: 16000
+    arms: [k0, k8, k24, dsl_k8]
+  grok_4_7:
+    kind: openai_compat
+    base_url: https://api.x.ai/v1
+    model: grok-4.7
+    api_key_env: XAI_API_KEY
+    max_tokens: 16000
+    arms: [k0, k8, k24, dsl_k8]
+  gemini_4_argon:
+    kind: openai_compat
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    model: gemini-4-argon
+    api_key_env: GEMINI_API_KEY
+    reasoning_effort: high
+    max_tokens: 16000
+    arms: [k0, k8, k24, dsl_k8]
+  claude_opus_5_5:
+    kind: openai_compat
+    base_url: https://openrouter.ai/api/v1   # or Anthropic's OpenAI-compatible endpoint
+    model: anthropic/claude-opus-5.5
+    api_key_env: OPENROUTER_API_KEY
+    max_tokens: 16000
+    arms: [k0, k8, k24, dsl_k8]
+  deepseek_v4_1_flash:
+    kind: openai_compat
+    base_url: https://api.deepseek.com/v1
+    model: deepseek-v4.1-flash
+    api_key_env: DEEPSEEK_API_KEY
+    max_tokens: 16000
+    arms: [k0, k8, k24, dsl_k8]
+
+  # ---- subscription CLIs (ChatGPT Plus / Hermes / Grok app) via a wrapper that reads the
+  # transcript on stdin and prints only the reply. Example for Codex with tools disabled:
+  # gpt_6_astra_codex:
+  #   kind: command
+  #   cmd: "codex exec --skip-git-repo-check -c tools.web_search=false -c sandbox_mode=read-only -m gpt-6-astra -"
+  #   arms: [k0, k8]
+  # Manual / out-of-band driver: the harness writes outbox/NNN.md and waits for inbox/NNN.md
+  # relay_example: {kind: relay, parallel: 4}

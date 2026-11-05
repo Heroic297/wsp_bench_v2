@@ -1,0 +1,7 @@
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+torch>=2.3          # CPU build is enough for the small-net track
+pyyaml>=6
+matplotlib>=3.8
+pytest>=8

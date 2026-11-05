@@ -1,0 +1,36 @@
+{
+ "editor": "random_search",
+ "category": "search",
+ "episode": "dev-teacher_mlp-s0-layer_noise-f1",
+ "target": "teacher_mlp",
+ "clean_seed": 0,
+ "families": [
+  "layer_noise"
+ ],
+ "arm": "k96",
+ "probes_budget": 96,
+ "probes_used": 96,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.05,
+ "acc_clean": 0.90325,
+ "acc_fault": 0.635,
+ "acc_edit": 0.63725,
+ "gap": 0.26825,
+ "G": 0.00838769804287036,
+ "D": 0.0343827671913836,
+ "S": -0.02599506914851324,
+ "hard_pass": true,
+ "D_ood": -0.0045000000000000595,
+ "ood_agree_clean_edit": 0.652,
+ "l0": 448,
+ "frac_changed": 0.037615449202350965,
+ "l2_delta": 5.4126853809701565,
+ "changed_per_tensor": {
+  "L2.W": 448
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": null,
+ "family_correct": false,
+ "diagnosis_given": false
+}

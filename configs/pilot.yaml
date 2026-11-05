@@ -1,0 +1,31 @@
+# Pilot: dev pool, all seven contenders on a small slice, two arms. Purpose: estimate the paired
+# SD of S between editors (for the power calculation), check that no editor is at floor or
+# ceiling, and surface protocol failures (format errors, rule violations). Not a result.
+title: "wsp_bench v2 pilot (dev pool)"
+pool: dev
+cache: cache
+results: results/pilot
+workers: 4
+reps: 1
+bank:
+  targets: [digits_mlp, teacher_mlp, modp_tf]
+  clean_seeds: 3
+  singles_per_family: 1
+  compounds: 2
+  min_gap: 0.25
+episodes:   # 12 episodes: every family at least once, all three targets
+  - dev-digits_mlp-s0-sign_flip-f1
+  - dev-digits_mlp-s0-unit_permute-f1
+  - dev-digits_mlp-s1-dead_units-f101
+  - dev-digits_mlp-s2-layer_noise-f201
+  - dev-teacher_mlp-s1-rank1_spike-f101
+  - dev-teacher_mlp-s1-layer_noise-f101
+  - dev-teacher_mlp-s2-sign_flip-f201
+  - dev-teacher_mlp-s0-unit_permute+sign_flip-f50
+  - dev-modp_tf-s0-qk_flip-f1
+  - dev-modp_tf-s2-head_perm-f201
+  - dev-modp_tf-s0-rank1_spike-f1
+  - dev-modp_tf-s2-unit_permute-f201
+arms:
+  - {name: k0,  probes: 0, interface: kernel, max_turns: 10, max_kernel_runs: 9}
+  - {name: k8,  probes: 8, interface: kernel, max_turns: 14, max_kernel_runs: 13}

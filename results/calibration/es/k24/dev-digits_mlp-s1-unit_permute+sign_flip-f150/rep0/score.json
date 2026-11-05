@@ -1,0 +1,40 @@
+{
+ "editor": "es",
+ "category": "search",
+ "episode": "dev-digits_mlp-s1-unit_permute+sign_flip-f150",
+ "target": "digits_mlp",
+ "clean_seed": 1,
+ "families": [
+  "unit_permute",
+  "sign_flip"
+ ],
+ "arm": "k24",
+ "probes_budget": 24,
+ "probes_used": 24,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.01,
+ "acc_clean": 0.96987087517934,
+ "acc_fault": 0.6599713055954088,
+ "acc_edit": 0.6599713055954088,
+ "gap": 0.30989956958393117,
+ "G": 0.0,
+ "D": 0.04,
+ "S": -0.04,
+ "hard_pass": true,
+ "D_ood": 0.012912482065997155,
+ "ood_agree_clean_edit": 0.3428981348637016,
+ "l0": 287,
+ "frac_changed": 0.04813820865481382,
+ "l2_delta": 7.084217569469647,
+ "changed_per_tensor": {
+  "L1.W": 165,
+  "L1.b": 6,
+  "L2.W": 112,
+  "L2.b": 4
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

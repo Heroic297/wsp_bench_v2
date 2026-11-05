@@ -1,0 +1,38 @@
+{
+ "editor": "es",
+ "category": "search",
+ "episode": "dev-teacher_mlp-s2-sign_flip-f201",
+ "target": "teacher_mlp",
+ "clean_seed": 2,
+ "families": [
+  "sign_flip"
+ ],
+ "arm": "k24",
+ "probes_budget": 24,
+ "probes_used": 24,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.02,
+ "acc_clean": 0.896,
+ "acc_fault": 0.56625,
+ "acc_edit": 0.552,
+ "gap": 0.32975,
+ "G": -0.043214556482183426,
+ "D": 0.06541176470588235,
+ "S": -0.10862632118806578,
+ "hard_pass": false,
+ "D_ood": 0.019000000000000017,
+ "ood_agree_clean_edit": 0.569,
+ "l0": 100,
+ "frac_changed": 0.008396305625524769,
+ "l2_delta": 3.097094933701251,
+ "changed_per_tensor": {
+  "L1.W": 71,
+  "out.W": 28,
+  "out.b": 1
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

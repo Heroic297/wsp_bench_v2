@@ -1,0 +1,36 @@
+{
+ "editor": "oracle",
+ "category": "reference",
+ "episode": "dev-modp_tf-s0-sign_flip-f1",
+ "target": "modp_tf",
+ "clean_seed": 0,
+ "families": [
+  "sign_flip"
+ ],
+ "arm": "k24",
+ "probes_budget": 24,
+ "probes_used": 0,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.03,
+ "acc_clean": 1.0,
+ "acc_fault": 0.4864864864864865,
+ "acc_edit": 1.0,
+ "gap": 0.5135135135135135,
+ "G": 1.0,
+ "D": 0.0,
+ "S": 1.0,
+ "hard_pass": true,
+ "D_ood": -0.5135135135135135,
+ "ood_agree_clean_edit": 1.0,
+ "l0": 1216,
+ "frac_changed": 0.02676056338028169,
+ "l2_delta": 13.258113834918747,
+ "changed_per_tensor": {
+  "mlp.W2": 1216
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

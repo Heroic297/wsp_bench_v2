@@ -1,0 +1,9 @@
+editors:
+  noop: {kind: scripted}
+  oracle: {kind: scripted}
+  random_search: {kind: scripted}
+  es: {kind: scripted}
+  heuristic_suite: {kind: scripted}
+  grad_matched: {kind: scripted}
+  grad_full: {kind: scripted}
+  structured_search: {kind: scripted}

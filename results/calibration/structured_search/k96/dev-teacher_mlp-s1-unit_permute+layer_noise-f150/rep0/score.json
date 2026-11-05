@@ -1,0 +1,37 @@
+{
+ "editor": "structured_search",
+ "category": "search",
+ "episode": "dev-teacher_mlp-s1-unit_permute+layer_noise-f150",
+ "target": "teacher_mlp",
+ "clean_seed": 1,
+ "families": [
+  "unit_permute",
+  "layer_noise"
+ ],
+ "arm": "k96",
+ "probes_budget": 96,
+ "probes_used": 96,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.07,
+ "acc_clean": 0.89075,
+ "acc_fault": 0.61775,
+ "acc_edit": 0.62075,
+ "gap": 0.273,
+ "G": 0.010989010989010999,
+ "D": 0.0411968777103209,
+ "S": -0.0302078667213099,
+ "hard_pass": true,
+ "D_ood": -0.0035000000000000586,
+ "ood_agree_clean_edit": 0.5955,
+ "l0": 96,
+ "frac_changed": 0.008060453400503778,
+ "l2_delta": 5.2862288096448085,
+ "changed_per_tensor": {
+  "L2.W": 96
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

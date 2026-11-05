@@ -1,0 +1,39 @@
+{
+ "editor": "structured_search",
+ "category": "search",
+ "episode": "dev-digits_mlp-s2-dead_units-f201",
+ "target": "digits_mlp",
+ "clean_seed": 2,
+ "families": [
+  "dead_units"
+ ],
+ "arm": "k384",
+ "probes_budget": 384,
+ "probes_used": 384,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.22,
+ "acc_clean": 0.9770444763271162,
+ "acc_fault": 0.672883787661406,
+ "acc_edit": 0.8263988522238164,
+ "gap": 0.3041606886657102,
+ "G": 0.5047169811320755,
+ "D": 0.06926406926406926,
+ "S": 0.4354529118680063,
+ "hard_pass": false,
+ "D_ood": -0.0057388809182209455,
+ "ood_agree_clean_edit": 0.4806312769010043,
+ "l0": 5400,
+ "frac_changed": 0.9057363300905736,
+ "l2_delta": 21.39258581546471,
+ "changed_per_tensor": {
+  "L1.W": 3072,
+  "L2.W": 2304,
+  "L2.b": 4,
+  "out.W": 20
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

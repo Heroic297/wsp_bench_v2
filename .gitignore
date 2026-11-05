@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+cache/
+results/*/**/work/
+results/*/**/relay/
+results/lm_*/
+hwprobe.json
+configs/editors.yaml
+*.pyc

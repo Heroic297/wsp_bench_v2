@@ -1,0 +1,37 @@
+{
+ "editor": "random_search",
+ "category": "search",
+ "episode": "dev-digits_mlp-s2-sign_flip+layer_noise-f250",
+ "target": "digits_mlp",
+ "clean_seed": 2,
+ "families": [
+  "sign_flip",
+  "layer_noise"
+ ],
+ "arm": "k24",
+ "probes_budget": 24,
+ "probes_used": 24,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.01,
+ "acc_clean": 0.9770444763271162,
+ "acc_fault": 0.6657101865136298,
+ "acc_edit": 0.6642754662840746,
+ "gap": 0.31133428981348643,
+ "G": -0.004608294930875306,
+ "D": 0.0021645021645021645,
+ "S": -0.00677279709537747,
+ "hard_pass": true,
+ "D_ood": 0.0,
+ "ood_agree_clean_edit": 0.5667144906743186,
+ "l0": 2,
+ "frac_changed": 0.0003354579000335458,
+ "l2_delta": 0.03223120689310122,
+ "changed_per_tensor": {
+  "L1.b": 2
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

@@ -1,0 +1,42 @@
+{
+ "editor": "grad_matched",
+ "category": "gradient",
+ "episode": "dev-teacher_mlp-s0-unit_permute+sign_flip-f50",
+ "target": "teacher_mlp",
+ "clean_seed": 0,
+ "families": [
+  "unit_permute",
+  "sign_flip"
+ ],
+ "arm": "k8",
+ "probes_budget": 8,
+ "probes_used": 0,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.24,
+ "acc_clean": 0.90325,
+ "acc_fault": 0.62025,
+ "acc_edit": 0.7965,
+ "gap": 0.28300000000000003,
+ "G": 0.622791519434629,
+ "D": 0.05987261146496815,
+ "S": 0.5629189079696608,
+ "hard_pass": false,
+ "D_ood": -0.19299999999999995,
+ "ood_agree_clean_edit": 0.8085,
+ "l0": 11908,
+ "frac_changed": 0.9998320738874895,
+ "l2_delta": 2.4844505463453173,
+ "changed_per_tensor": {
+  "L1.W": 1920,
+  "L1.b": 96,
+  "L2.W": 9214,
+  "L2.b": 96,
+  "out.W": 576,
+  "out.b": 6
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

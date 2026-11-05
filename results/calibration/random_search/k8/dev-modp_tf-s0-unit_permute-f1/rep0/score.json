@@ -1,0 +1,36 @@
+{
+ "editor": "random_search",
+ "category": "search",
+ "episode": "dev-modp_tf-s0-unit_permute-f1",
+ "target": "modp_tf",
+ "clean_seed": 0,
+ "families": [
+  "unit_permute"
+ ],
+ "arm": "k8",
+ "probes_budget": 8,
+ "probes_used": 8,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.05,
+ "acc_clean": 1.0,
+ "acc_fault": 0.5634095634095634,
+ "acc_edit": 0.5696465696465697,
+ "gap": 0.4365904365904366,
+ "G": 0.014285714285714414,
+ "D": 0.007380073800738007,
+ "S": 0.0069056404849764065,
+ "hard_pass": true,
+ "D_ood": -0.006237006237006293,
+ "ood_agree_clean_edit": 0.5696465696465697,
+ "l0": 192,
+ "frac_changed": 0.004225352112676056,
+ "l2_delta": 0.7781017445856073,
+ "changed_per_tensor": {
+  "attn.WO": 192
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

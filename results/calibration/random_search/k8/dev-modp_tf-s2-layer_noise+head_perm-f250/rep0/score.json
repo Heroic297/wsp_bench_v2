@@ -1,0 +1,37 @@
+{
+ "editor": "random_search",
+ "category": "search",
+ "episode": "dev-modp_tf-s2-layer_noise+head_perm-f250",
+ "target": "modp_tf",
+ "clean_seed": 2,
+ "families": [
+  "layer_noise",
+  "head_perm"
+ ],
+ "arm": "k8",
+ "probes_budget": 8,
+ "probes_used": 8,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.06,
+ "acc_clean": 0.9916839916839917,
+ "acc_fault": 0.19542619542619544,
+ "acc_edit": 0.19542619542619544,
+ "gap": 0.7962577962577962,
+ "G": 0.0,
+ "D": 0.0,
+ "S": 0.0,
+ "hard_pass": true,
+ "D_ood": 0.002079002079002079,
+ "ood_agree_clean_edit": 0.19542619542619544,
+ "l0": 8,
+ "frac_changed": 0.00017605633802816902,
+ "l2_delta": 0.09046475951907611,
+ "changed_per_tensor": {
+  "mlp.b1": 8
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

@@ -1,0 +1,37 @@
+{
+ "editor": "heuristic_suite",
+ "category": "heuristic",
+ "episode": "dev-teacher_mlp-s2-rank1_spike-f201",
+ "target": "teacher_mlp",
+ "clean_seed": 2,
+ "families": [
+  "rank1_spike"
+ ],
+ "arm": "k24",
+ "probes_budget": 24,
+ "probes_used": 7,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.02,
+ "acc_clean": 0.896,
+ "acc_fault": 0.62025,
+ "acc_edit": 0.8045,
+ "gap": 0.27575000000000005,
+ "G": 0.6681776971894832,
+ "D": 0.02866779089376054,
+ "S": 0.6395099062957226,
+ "hard_pass": true,
+ "D_ood": -0.19299999999999995,
+ "ood_agree_clean_edit": 0.833,
+ "l0": 2496,
+ "frac_changed": 0.20957178841309823,
+ "l2_delta": 40.794890158459154,
+ "changed_per_tensor": {
+  "L1.W": 1920,
+  "out.W": 576
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": null,
+ "family_correct": false,
+ "diagnosis_given": false
+}

@@ -1,0 +1,38 @@
+{
+ "editor": "heuristic_suite",
+ "category": "heuristic",
+ "episode": "dev-teacher_mlp-s0-dead_units+layer_noise-f51",
+ "target": "teacher_mlp",
+ "clean_seed": 0,
+ "families": [
+  "dead_units",
+  "layer_noise"
+ ],
+ "arm": "k8",
+ "probes_budget": 8,
+ "probes_used": 8,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.02,
+ "acc_clean": 0.90325,
+ "acc_fault": 0.63425,
+ "acc_edit": 0.6495,
+ "gap": 0.269,
+ "G": 0.05669144981412634,
+ "D": 0.07343684431389005,
+ "S": -0.016745394499763713,
+ "hard_pass": false,
+ "D_ood": -0.015999999999999903,
+ "ood_agree_clean_edit": 0.6295,
+ "l0": 1949,
+ "frac_changed": 0.16364399664147775,
+ "l2_delta": 73.79715266084446,
+ "changed_per_tensor": {
+  "L1.W": 1920,
+  "L2.b": 29
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

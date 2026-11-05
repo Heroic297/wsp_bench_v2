@@ -1,0 +1,36 @@
+{
+ "editor": "heuristic_suite",
+ "category": "heuristic",
+ "episode": "dev-modp_tf-s0-head_perm-f1",
+ "target": "modp_tf",
+ "clean_seed": 0,
+ "families": [
+  "head_perm"
+ ],
+ "arm": "k96",
+ "probes_budget": 96,
+ "probes_used": 19,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.09,
+ "acc_clean": 1.0,
+ "acc_fault": 0.23700623700623702,
+ "acc_edit": 0.23492723492723494,
+ "gap": 0.762993762993763,
+ "G": -0.002724795640326976,
+ "D": 0.017543859649122806,
+ "S": -0.02026865528944978,
+ "hard_pass": true,
+ "D_ood": 0.0,
+ "ood_agree_clean_edit": 0.23492723492723494,
+ "l0": 5,
+ "frac_changed": 0.00011003521126760564,
+ "l2_delta": 0.4259000186548741,
+ "changed_per_tensor": {
+  "mlp.b1": 5
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

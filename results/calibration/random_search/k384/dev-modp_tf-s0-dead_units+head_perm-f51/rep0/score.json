@@ -1,0 +1,37 @@
+{
+ "editor": "random_search",
+ "category": "search",
+ "episode": "dev-modp_tf-s0-dead_units+head_perm-f51",
+ "target": "modp_tf",
+ "clean_seed": 0,
+ "families": [
+  "dead_units",
+  "head_perm"
+ ],
+ "arm": "k384",
+ "probes_budget": 384,
+ "probes_used": 384,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 1.18,
+ "acc_clean": 1.0,
+ "acc_fault": 0.18295218295218296,
+ "acc_edit": 0.19126819126819128,
+ "gap": 0.817047817047817,
+ "G": 0.010178117048346057,
+ "D": 0.09090909090909091,
+ "S": -0.08073097386074485,
+ "hard_pass": false,
+ "D_ood": -0.010395010395010396,
+ "ood_agree_clean_edit": 0.19334719334719336,
+ "l0": 6,
+ "frac_changed": 0.00013204225352112675,
+ "l2_delta": 3.8381587001264674,
+ "changed_per_tensor": {
+  "mlp.b1": 6
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

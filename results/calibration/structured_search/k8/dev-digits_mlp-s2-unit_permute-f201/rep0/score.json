@@ -1,0 +1,37 @@
+{
+ "editor": "structured_search",
+ "category": "search",
+ "episode": "dev-digits_mlp-s2-unit_permute-f201",
+ "target": "digits_mlp",
+ "clean_seed": 2,
+ "families": [
+  "unit_permute"
+ ],
+ "arm": "k8",
+ "probes_budget": 8,
+ "probes_used": 8,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.01,
+ "acc_clean": 0.9770444763271162,
+ "acc_fault": 0.6154949784791965,
+ "acc_edit": 0.7403156384505022,
+ "gap": 0.3615494978479197,
+ "G": 0.34523809523809534,
+ "D": 0.047058823529411764,
+ "S": 0.2981792717086836,
+ "hard_pass": true,
+ "D_ood": -0.0315638450502152,
+ "ood_agree_clean_edit": 0.4964131994261119,
+ "l0": 528,
+ "frac_changed": 0.08856088560885608,
+ "l2_delta": 4.9614033804952316,
+ "changed_per_tensor": {
+  "L2.W": 48,
+  "out.W": 480
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

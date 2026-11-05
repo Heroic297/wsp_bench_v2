@@ -1,0 +1,36 @@
+{
+ "editor": "random_search",
+ "category": "search",
+ "episode": "dev-modp_tf-s0-rank1_spike-f1",
+ "target": "modp_tf",
+ "clean_seed": 0,
+ "families": [
+  "rank1_spike"
+ ],
+ "arm": "k384",
+ "probes_budget": 384,
+ "probes_used": 384,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 1.17,
+ "acc_clean": 1.0,
+ "acc_fault": 0.6860706860706861,
+ "acc_edit": 0.6943866943866944,
+ "gap": 0.3139293139293139,
+ "G": 0.026490066225165566,
+ "D": 0.006060606060606061,
+ "S": 0.020429460164559505,
+ "hard_pass": true,
+ "D_ood": -0.004158004158004158,
+ "ood_agree_clean_edit": 0.6923076923076923,
+ "l0": 116,
+ "frac_changed": 0.0025528169014084508,
+ "l2_delta": 0.8516118764415652,
+ "changed_per_tensor": {
+  "embed.W": 116
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": null,
+ "family_correct": false,
+ "diagnosis_given": false
+}

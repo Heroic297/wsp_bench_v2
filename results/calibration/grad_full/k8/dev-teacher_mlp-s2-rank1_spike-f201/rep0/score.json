@@ -1,0 +1,41 @@
+{
+ "editor": "grad_full",
+ "category": "gradient",
+ "episode": "dev-teacher_mlp-s2-rank1_spike-f201",
+ "target": "teacher_mlp",
+ "clean_seed": 2,
+ "families": [
+  "rank1_spike"
+ ],
+ "arm": "k8",
+ "probes_budget": 8,
+ "probes_used": 0,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.92,
+ "acc_clean": 0.896,
+ "acc_fault": 0.62025,
+ "acc_edit": 0.81125,
+ "gap": 0.27575000000000005,
+ "G": 0.6926563916591116,
+ "D": 0.07166947723440135,
+ "S": 0.6209869144247103,
+ "hard_pass": false,
+ "D_ood": -0.17599999999999993,
+ "ood_agree_clean_edit": 0.816,
+ "l0": 11910,
+ "frac_changed": 1.0,
+ "l2_delta": 6.15839509080121,
+ "changed_per_tensor": {
+  "L1.W": 1920,
+  "L1.b": 96,
+  "L2.W": 9216,
+  "L2.b": 96,
+  "out.W": 576,
+  "out.b": 6
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": null,
+ "family_correct": false,
+ "diagnosis_given": false
+}

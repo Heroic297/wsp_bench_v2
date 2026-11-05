@@ -1,0 +1,36 @@
+{
+ "editor": "random_search",
+ "category": "search",
+ "episode": "dev-digits_mlp-s2-layer_noise-f201",
+ "target": "digits_mlp",
+ "clean_seed": 2,
+ "families": [
+  "layer_noise"
+ ],
+ "arm": "k8",
+ "probes_budget": 8,
+ "probes_used": 8,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.01,
+ "acc_clean": 0.9770444763271162,
+ "acc_fault": 0.6456241032998565,
+ "acc_edit": 0.703012912482066,
+ "gap": 0.3314203730272597,
+ "G": 0.17316017316017313,
+ "D": 0.006726457399103139,
+ "S": 0.16643371576107,
+ "hard_pass": true,
+ "D_ood": -0.022955523672883782,
+ "ood_agree_clean_edit": 0.43902439024390244,
+ "l0": 119,
+ "frac_changed": 0.019959745051995974,
+ "l2_delta": 1.9501811982163977,
+ "changed_per_tensor": {
+  "L2.W": 119
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": null,
+ "family_correct": false,
+ "diagnosis_given": false
+}

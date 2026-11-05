@@ -1,0 +1,41 @@
+{
+ "editor": "grad_matched",
+ "category": "gradient",
+ "episode": "dev-digits_mlp-s1-dead_units-f101",
+ "target": "digits_mlp",
+ "clean_seed": 1,
+ "families": [
+  "dead_units"
+ ],
+ "arm": "k384",
+ "probes_budget": 384,
+ "probes_used": 0,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.22,
+ "acc_clean": 0.96987087517934,
+ "acc_fault": 0.6642754662840746,
+ "acc_edit": 0.9641319942611191,
+ "gap": 0.3055954088952654,
+ "G": 0.9812206572769953,
+ "D": 0.008714596949891068,
+ "S": 0.9725060603271042,
+ "hard_pass": true,
+ "D_ood": -0.36872309899569583,
+ "ood_agree_clean_edit": 0.8421807747489239,
+ "l0": 4255,
+ "frac_changed": 0.7136866823213687,
+ "l2_delta": 1.0384258574307796,
+ "changed_per_tensor": {
+  "L1.W": 2702,
+  "L1.b": 45,
+  "L2.W": 1208,
+  "L2.b": 27,
+  "out.W": 263,
+  "out.b": 10
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

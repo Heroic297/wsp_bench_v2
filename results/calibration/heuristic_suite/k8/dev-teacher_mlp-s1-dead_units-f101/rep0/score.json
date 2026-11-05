@@ -1,0 +1,36 @@
+{
+ "editor": "heuristic_suite",
+ "category": "heuristic",
+ "episode": "dev-teacher_mlp-s1-dead_units-f101",
+ "target": "teacher_mlp",
+ "clean_seed": 1,
+ "families": [
+  "dead_units"
+ ],
+ "arm": "k8",
+ "probes_budget": 8,
+ "probes_used": 8,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.02,
+ "acc_clean": 0.89075,
+ "acc_fault": 0.601,
+ "acc_edit": 0.606,
+ "gap": 0.28975000000000006,
+ "G": 0.01725625539257982,
+ "D": 0.0008849557522123894,
+ "S": 0.01637129964036743,
+ "hard_pass": true,
+ "D_ood": -0.01200000000000001,
+ "ood_agree_clean_edit": 0.6805,
+ "l0": 2,
+ "frac_changed": 0.00016792611251049538,
+ "l2_delta": 23.278235377734312,
+ "changed_per_tensor": {
+  "L2.b": 2
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

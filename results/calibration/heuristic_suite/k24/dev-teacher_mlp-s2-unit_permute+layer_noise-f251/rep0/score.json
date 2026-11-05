@@ -1,0 +1,38 @@
+{
+ "editor": "heuristic_suite",
+ "category": "heuristic",
+ "episode": "dev-teacher_mlp-s2-unit_permute+layer_noise-f251",
+ "target": "teacher_mlp",
+ "clean_seed": 2,
+ "families": [
+  "unit_permute",
+  "layer_noise"
+ ],
+ "arm": "k24",
+ "probes_budget": 24,
+ "probes_used": 7,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.03,
+ "acc_clean": 0.896,
+ "acc_fault": 0.5815,
+ "acc_edit": 0.5895,
+ "gap": 0.3145,
+ "G": 0.025437201907790166,
+ "D": 0.05712979890310786,
+ "S": -0.03169259699531769,
+ "hard_pass": false,
+ "D_ood": -0.02300000000000002,
+ "ood_agree_clean_edit": 0.607,
+ "l0": 9792,
+ "frac_changed": 0.8221662468513854,
+ "l2_delta": 3.855782456297691,
+ "changed_per_tensor": {
+  "L2.W": 9216,
+  "out.W": 576
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

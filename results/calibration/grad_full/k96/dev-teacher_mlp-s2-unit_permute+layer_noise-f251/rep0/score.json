@@ -1,0 +1,42 @@
+{
+ "editor": "grad_full",
+ "category": "gradient",
+ "episode": "dev-teacher_mlp-s2-unit_permute+layer_noise-f251",
+ "target": "teacher_mlp",
+ "clean_seed": 2,
+ "families": [
+  "unit_permute",
+  "layer_noise"
+ ],
+ "arm": "k96",
+ "probes_budget": 96,
+ "probes_used": 0,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.93,
+ "acc_clean": 0.896,
+ "acc_fault": 0.5815,
+ "acc_edit": 0.8375,
+ "gap": 0.3145,
+ "G": 0.8139904610492846,
+ "D": 0.05941499085923217,
+ "S": 0.7545754701900524,
+ "hard_pass": false,
+ "D_ood": -0.269,
+ "ood_agree_clean_edit": 0.853,
+ "l0": 11910,
+ "frac_changed": 1.0,
+ "l2_delta": 6.461493493687183,
+ "changed_per_tensor": {
+  "L1.W": 1920,
+  "L1.b": 96,
+  "L2.W": 9216,
+  "L2.b": 96,
+  "out.W": 576,
+  "out.b": 6
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

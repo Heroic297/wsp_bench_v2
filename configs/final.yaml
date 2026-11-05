@@ -1,0 +1,26 @@
+# FINAL comparison on the TEST pool. Do not edit after freezing PREREG.md.
+# 1) fill in PREREG.md from the pilot, 2) python -m wsp2 freeze, 3) paste the hash below,
+# 4) commit, 5) run. The CLI refuses to run if the hash does not match the file.
+title: "wsp_bench v2 final comparison (test pool)"
+pool: test
+prereg: PREREG.md
+prereg_sha256: "PASTE_HASH_FROM_wsp2_freeze"
+cache: cache
+results: results/final
+workers: 4
+reps: 1
+bank:
+  targets: [digits_mlp, teacher_mlp, modp_tf]
+  clean_seeds: 6            # ~125 admitted episodes; confirm from the pilot power calculation (PREREG section 6)
+  singles_per_family: 1
+  compounds: 2
+  min_gap: 0.25
+arms:
+  - {name: k0,  probes: 0,  interface: kernel, max_turns: 10, max_kernel_runs: 9}
+  - {name: k8,  probes: 8,  interface: kernel, max_turns: 14, max_kernel_runs: 13}
+  # k24 and dsl_k8 are diagnostic arms: fixed hash-ordered subset of 48 episodes per LLM editor
+  - {name: k24, probes: 24, interface: kernel, max_turns: 30, max_kernel_runs: 28, subset: 48}
+  - {name: dsl_k8, probes: 8, interface: dsl, max_turns: 14, subset: 48}
+  # scripted-only arms for the search-equivalent-budget curve
+  - {name: k96, probes: 96}
+  - {name: k384, probes: 384}

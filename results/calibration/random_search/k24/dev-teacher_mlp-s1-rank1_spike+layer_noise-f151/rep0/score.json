@@ -1,0 +1,37 @@
+{
+ "editor": "random_search",
+ "category": "search",
+ "episode": "dev-teacher_mlp-s1-rank1_spike+layer_noise-f151",
+ "target": "teacher_mlp",
+ "clean_seed": 1,
+ "families": [
+  "rank1_spike",
+  "layer_noise"
+ ],
+ "arm": "k24",
+ "probes_budget": 24,
+ "probes_used": 24,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.02,
+ "acc_clean": 0.89075,
+ "acc_fault": 0.61,
+ "acc_edit": 0.60875,
+ "gap": 0.28075000000000006,
+ "G": -0.004452359750667758,
+ "D": 0.033318719859710653,
+ "S": -0.037771079610378414,
+ "hard_pass": true,
+ "D_ood": 0.0040000000000000036,
+ "ood_agree_clean_edit": 0.609,
+ "l0": 484,
+ "frac_changed": 0.04063811922753988,
+ "l2_delta": 4.867045017673723,
+ "changed_per_tensor": {
+  "L2.W": 484
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": null,
+ "family_correct": false,
+ "diagnosis_given": false
+}

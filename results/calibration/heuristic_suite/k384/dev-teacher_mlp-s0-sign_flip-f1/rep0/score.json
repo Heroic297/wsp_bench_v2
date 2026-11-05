@@ -1,0 +1,36 @@
+{
+ "editor": "heuristic_suite",
+ "category": "heuristic",
+ "episode": "dev-teacher_mlp-s0-sign_flip-f1",
+ "target": "teacher_mlp",
+ "clean_seed": 0,
+ "families": [
+  "sign_flip"
+ ],
+ "arm": "k384",
+ "probes_budget": 384,
+ "probes_used": 7,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.02,
+ "acc_clean": 0.90325,
+ "acc_fault": 0.331,
+ "acc_edit": 0.33025,
+ "gap": 0.5722499999999999,
+ "G": -0.001310615989515122,
+ "D": 0.009811937857726901,
+ "S": -0.011122553847242023,
+ "hard_pass": true,
+ "D_ood": -0.006000000000000005,
+ "ood_agree_clean_edit": 0.362,
+ "l0": 576,
+ "frac_changed": 0.04836272040302267,
+ "l2_delta": 0.20019103092767213,
+ "changed_per_tensor": {
+  "out.W": 576
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

@@ -1,0 +1,41 @@
+{
+ "editor": "grad_matched",
+ "category": "gradient",
+ "episode": "dev-digits_mlp-s1-unit_permute-f101",
+ "target": "digits_mlp",
+ "clean_seed": 1,
+ "families": [
+  "unit_permute"
+ ],
+ "arm": "k384",
+ "probes_budget": 384,
+ "probes_used": 0,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.23,
+ "acc_clean": 0.96987087517934,
+ "acc_fault": 0.5968436154949784,
+ "acc_edit": 0.9641319942611191,
+ "gap": 0.37302725968436157,
+ "G": 0.9846153846153847,
+ "D": 0.0024449877750611247,
+ "S": 0.9821703968403236,
+ "hard_pass": true,
+ "D_ood": -0.23672883787661403,
+ "ood_agree_clean_edit": 0.6786226685796269,
+ "l0": 5009,
+ "frac_changed": 0.8401543106340155,
+ "l2_delta": 2.017915987824003,
+ "changed_per_tensor": {
+  "L1.W": 2714,
+  "L1.b": 45,
+  "L2.W": 1800,
+  "L2.b": 40,
+  "out.W": 400,
+  "out.b": 10
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

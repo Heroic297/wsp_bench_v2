@@ -1,0 +1,38 @@
+{
+ "editor": "es",
+ "category": "search",
+ "episode": "dev-modp_tf-s0-head_perm-f1",
+ "target": "modp_tf",
+ "clean_seed": 0,
+ "families": [
+  "head_perm"
+ ],
+ "arm": "k8",
+ "probes_budget": 8,
+ "probes_used": 8,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.05,
+ "acc_clean": 1.0,
+ "acc_fault": 0.23700623700623702,
+ "acc_edit": 0.2390852390852391,
+ "gap": 0.762993762993763,
+ "G": 0.002724795640326976,
+ "D": 0.043859649122807015,
+ "S": -0.04113485348248004,
+ "hard_pass": true,
+ "D_ood": -0.002079002079002079,
+ "ood_agree_clean_edit": 0.23700623700623702,
+ "l0": 1228,
+ "frac_changed": 0.027024647887323942,
+ "l2_delta": 4.596321767316135,
+ "changed_per_tensor": {
+  "mlp.W1": 617,
+  "mlp.W2": 609,
+  "mlp.b2": 2
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

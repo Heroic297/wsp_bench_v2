@@ -1,0 +1,40 @@
+{
+ "editor": "es",
+ "category": "search",
+ "episode": "dev-digits_mlp-s2-sign_flip-f201",
+ "target": "digits_mlp",
+ "clean_seed": 2,
+ "families": [
+  "sign_flip"
+ ],
+ "arm": "k96",
+ "probes_budget": 96,
+ "probes_used": 96,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.04,
+ "acc_clean": 0.9770444763271162,
+ "acc_fault": 0.5781922525107605,
+ "acc_edit": 0.7317073170731707,
+ "gap": 0.39885222381635577,
+ "G": 0.38489208633093513,
+ "D": 0.02756892230576441,
+ "S": 0.3573231640251707,
+ "hard_pass": true,
+ "D_ood": -0.14203730272596843,
+ "ood_agree_clean_edit": 0.41893830703012913,
+ "l0": 631,
+ "frac_changed": 0.1058369674605837,
+ "l2_delta": 6.597553934081277,
+ "changed_per_tensor": {
+  "L1.W": 452,
+  "L2.W": 123,
+  "L2.b": 11,
+  "out.W": 42,
+  "out.b": 3
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

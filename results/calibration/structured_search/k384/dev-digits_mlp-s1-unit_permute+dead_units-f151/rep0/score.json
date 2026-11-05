@@ -1,0 +1,40 @@
+{
+ "editor": "structured_search",
+ "category": "search",
+ "episode": "dev-digits_mlp-s1-unit_permute+dead_units-f151",
+ "target": "digits_mlp",
+ "clean_seed": 1,
+ "families": [
+  "unit_permute",
+  "dead_units"
+ ],
+ "arm": "k384",
+ "probes_budget": 384,
+ "probes_used": 384,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.22,
+ "acc_clean": 0.96987087517934,
+ "acc_fault": 0.46915351506456243,
+ "acc_edit": 0.7560975609756098,
+ "gap": 0.5007173601147776,
+ "G": 0.5730659025787965,
+ "D": 0.08668730650154799,
+ "S": 0.48637859607724854,
+ "hard_pass": false,
+ "D_ood": -0.2195121951219512,
+ "ood_agree_clean_edit": 0.6212338593974175,
+ "l0": 2791,
+ "frac_changed": 0.46813149949681315,
+ "l2_delta": 36.75818031754591,
+ "changed_per_tensor": {
+  "L1.b": 3,
+  "L2.W": 2304,
+  "L2.b": 4,
+  "out.W": 480
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

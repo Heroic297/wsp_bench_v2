@@ -1,0 +1,36 @@
+{
+ "editor": "random_search",
+ "category": "search",
+ "episode": "dev-modp_tf-s2-layer_noise-f201",
+ "target": "modp_tf",
+ "clean_seed": 2,
+ "families": [
+  "layer_noise"
+ ],
+ "arm": "k96",
+ "probes_budget": 96,
+ "probes_used": 96,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.31,
+ "acc_clean": 0.9916839916839917,
+ "acc_fault": 0.6985446985446986,
+ "acc_edit": 0.6985446985446986,
+ "gap": 0.2931392931392931,
+ "G": 0.0,
+ "D": 0.002976190476190476,
+ "S": -0.002976190476190476,
+ "hard_pass": true,
+ "D_ood": -0.006237006237006182,
+ "ood_agree_clean_edit": 0.7047817047817048,
+ "l0": 185,
+ "frac_changed": 0.004071302816901408,
+ "l2_delta": 0.9351627361790623,
+ "changed_per_tensor": {
+  "attn.WV": 185
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": null,
+ "family_correct": false,
+ "diagnosis_given": false
+}

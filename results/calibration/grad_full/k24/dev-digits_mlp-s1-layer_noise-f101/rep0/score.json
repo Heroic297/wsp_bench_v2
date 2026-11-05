@@ -1,0 +1,41 @@
+{
+ "editor": "grad_full",
+ "category": "gradient",
+ "episode": "dev-digits_mlp-s1-layer_noise-f101",
+ "target": "digits_mlp",
+ "clean_seed": 1,
+ "families": [
+  "layer_noise"
+ ],
+ "arm": "k24",
+ "probes_budget": 24,
+ "probes_used": 0,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 1.0,
+ "acc_clean": 0.96987087517934,
+ "acc_fault": 0.6226685796269728,
+ "acc_edit": 0.9526542324246772,
+ "gap": 0.34720229555236726,
+ "G": 0.9504132231404959,
+ "D": 0.013888888888888888,
+ "S": 0.9365243342516071,
+ "hard_pass": true,
+ "D_ood": -0.057388809182209455,
+ "ood_agree_clean_edit": 0.642754662840746,
+ "l0": 5417,
+ "frac_changed": 0.9085877222408588,
+ "l2_delta": 3.788668584815095,
+ "changed_per_tensor": {
+  "L1.W": 2817,
+  "L1.b": 47,
+  "L2.W": 2065,
+  "L2.b": 44,
+  "out.W": 434,
+  "out.b": 10
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": null,
+ "family_correct": false,
+ "diagnosis_given": false
+}

@@ -1,0 +1,38 @@
+{
+ "editor": "oracle",
+ "category": "reference",
+ "episode": "dev-digits_mlp-s2-sign_flip+layer_noise-f250",
+ "target": "digits_mlp",
+ "clean_seed": 2,
+ "families": [
+  "sign_flip",
+  "layer_noise"
+ ],
+ "arm": "k96",
+ "probes_budget": 96,
+ "probes_used": 0,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.0,
+ "acc_clean": 0.9770444763271162,
+ "acc_fault": 0.6657101865136298,
+ "acc_edit": 0.9770444763271162,
+ "gap": 0.31133428981348643,
+ "G": 1.0,
+ "D": 0.0,
+ "S": 1.0,
+ "hard_pass": true,
+ "D_ood": -0.43328550932568144,
+ "ood_agree_clean_edit": 1.0,
+ "l0": 576,
+ "frac_changed": 0.09661187520966119,
+ "l2_delta": 7.855488416491898,
+ "changed_per_tensor": {
+  "L2.W": 96,
+  "out.W": 480
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

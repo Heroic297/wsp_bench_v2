@@ -1,0 +1,39 @@
+{
+ "editor": "es",
+ "category": "search",
+ "episode": "dev-modp_tf-s0-unit_permute+dead_units-f50",
+ "target": "modp_tf",
+ "clean_seed": 0,
+ "families": [
+  "unit_permute",
+  "dead_units"
+ ],
+ "arm": "k96",
+ "probes_budget": 96,
+ "probes_used": 96,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.33,
+ "acc_clean": 1.0,
+ "acc_fault": 0.6548856548856549,
+ "acc_edit": 0.6652806652806653,
+ "gap": 0.34511434511434513,
+ "G": 0.030120481927711003,
+ "D": 0.006349206349206349,
+ "S": 0.023771275578504655,
+ "hard_pass": true,
+ "D_ood": -0.014553014553014498,
+ "ood_agree_clean_edit": 0.6673596673596673,
+ "l0": 1597,
+ "frac_changed": 0.03514524647887324,
+ "l2_delta": 1.4900336136407724,
+ "changed_per_tensor": {
+  "attn.WV": 380,
+  "mlp.W1": 623,
+  "mlp.W2": 594
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

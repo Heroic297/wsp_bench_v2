@@ -1,0 +1,38 @@
+{
+ "editor": "es",
+ "category": "search",
+ "episode": "dev-teacher_mlp-s1-unit_permute-f101",
+ "target": "teacher_mlp",
+ "clean_seed": 1,
+ "families": [
+  "unit_permute"
+ ],
+ "arm": "k96",
+ "probes_budget": 96,
+ "probes_used": 96,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.05,
+ "acc_clean": 0.89075,
+ "acc_fault": 0.5955,
+ "acc_edit": 0.59975,
+ "gap": 0.29525,
+ "G": 0.01439458086367477,
+ "D": 0.0191793041926851,
+ "S": -0.004784723329010332,
+ "hard_pass": true,
+ "D_ood": -0.0040000000000000036,
+ "ood_agree_clean_edit": 0.6025,
+ "l0": 492,
+ "frac_changed": 0.04130982367758186,
+ "l2_delta": 2.287070607635731,
+ "changed_per_tensor": {
+  "L2.W": 463,
+  "L2.b": 2,
+  "out.W": 27
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

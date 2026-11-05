@@ -1,0 +1,37 @@
+{
+ "editor": "heuristic_suite",
+ "category": "heuristic",
+ "episode": "dev-modp_tf-s2-qk_flip-f201",
+ "target": "modp_tf",
+ "clean_seed": 2,
+ "families": [
+  "qk_flip"
+ ],
+ "arm": "k96",
+ "probes_budget": 96,
+ "probes_used": 19,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.11,
+ "acc_clean": 0.9916839916839917,
+ "acc_fault": 0.6528066528066528,
+ "acc_edit": 0.7401247401247402,
+ "gap": 0.33887733887733884,
+ "G": 0.2576687116564418,
+ "D": 0.20382165605095542,
+ "S": 0.05384705560548636,
+ "hard_pass": false,
+ "D_ood": -0.079002079002079,
+ "ood_agree_clean_edit": 0.738045738045738,
+ "l0": 2050,
+ "frac_changed": 0.04511443661971831,
+ "l2_delta": 2.1489554803052306,
+ "changed_per_tensor": {
+  "embed.W": 2048,
+  "mlp.b1": 2
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

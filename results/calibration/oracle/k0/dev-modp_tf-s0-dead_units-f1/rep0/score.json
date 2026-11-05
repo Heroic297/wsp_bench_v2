@@ -1,0 +1,36 @@
+{
+ "editor": "oracle",
+ "category": "reference",
+ "episode": "dev-modp_tf-s0-dead_units-f1",
+ "target": "modp_tf",
+ "clean_seed": 0,
+ "families": [
+  "dead_units"
+ ],
+ "arm": "k0",
+ "probes_budget": 0,
+ "probes_used": 0,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.03,
+ "acc_clean": 1.0,
+ "acc_fault": 0.49272349272349275,
+ "acc_edit": 1.0,
+ "gap": 0.5072765072765073,
+ "G": 1.0,
+ "D": 0.0,
+ "S": 1.0,
+ "hard_pass": true,
+ "D_ood": -0.5093555093555093,
+ "ood_agree_clean_edit": 1.0,
+ "l0": 58,
+ "frac_changed": 0.0012764084507042254,
+ "l2_delta": 45.36942612239458,
+ "changed_per_tensor": {
+  "mlp.b1": 58
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

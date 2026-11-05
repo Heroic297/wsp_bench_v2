@@ -1,0 +1,28 @@
+# Small validation run: dev-pool slice, scripted baselines + one LLM editor through the relay.
+# The LLM here (GPT-6 Luna, reached through the Perplexity sandbox) is NOT one of the seven
+# contenders, so nothing in the final protocol is tuned to a contender's behaviour.
+title: "wsp_bench v2 validation (dev slice)"
+pool: dev
+cache: cache
+results: results/validation
+workers: 4
+reps: 1
+bank:
+  targets: [digits_mlp, teacher_mlp, modp_tf]
+  clean_seeds: 3
+  singles_per_family: 1
+  compounds: 2
+  min_gap: 0.25
+episodes:
+  - dev-digits_mlp-s0-sign_flip-f1
+  - dev-digits_mlp-s0-unit_permute-f1
+  - dev-digits_mlp-s1-dead_units-f101
+  - dev-teacher_mlp-s1-rank1_spike-f101
+  - dev-teacher_mlp-s1-layer_noise-f101
+  - dev-teacher_mlp-s2-sign_flip-f201
+  - dev-modp_tf-s0-qk_flip-f1
+  - dev-modp_tf-s2-head_perm-f201
+arms:
+  - {name: k0,  probes: 0, interface: kernel, max_turns: 10, max_kernel_runs: 9}
+  - {name: k8,  probes: 8, interface: kernel, max_turns: 14, max_kernel_runs: 13}
+  - {name: dsl_k8, probes: 8, interface: dsl, max_turns: 14}

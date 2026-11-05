@@ -1,0 +1,36 @@
+{
+ "editor": "random_search",
+ "category": "search",
+ "episode": "dev-digits_mlp-s1-rank1_spike-f101",
+ "target": "digits_mlp",
+ "clean_seed": 1,
+ "families": [
+  "rank1_spike"
+ ],
+ "arm": "k24",
+ "probes_budget": 24,
+ "probes_used": 24,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.01,
+ "acc_clean": 0.96987087517934,
+ "acc_fault": 0.6398852223816356,
+ "acc_edit": 0.6628407460545194,
+ "gap": 0.3299856527977044,
+ "G": 0.06956521739130433,
+ "D": 0.0045351473922902496,
+ "S": 0.06503006999901409,
+ "hard_pass": true,
+ "D_ood": -0.004304160688665737,
+ "ood_agree_clean_edit": 0.4921090387374462,
+ "l0": 136,
+ "frac_changed": 0.022811137202281114,
+ "l2_delta": 2.7820422736930595,
+ "changed_per_tensor": {
+  "L1.W": 136
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": null,
+ "family_correct": false,
+ "diagnosis_given": false
+}

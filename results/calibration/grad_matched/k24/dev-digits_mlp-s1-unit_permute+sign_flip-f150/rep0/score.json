@@ -1,0 +1,42 @@
+{
+ "editor": "grad_matched",
+ "category": "gradient",
+ "episode": "dev-digits_mlp-s1-unit_permute+sign_flip-f150",
+ "target": "digits_mlp",
+ "clean_seed": 1,
+ "families": [
+  "unit_permute",
+  "sign_flip"
+ ],
+ "arm": "k24",
+ "probes_budget": 24,
+ "probes_used": 0,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.24,
+ "acc_clean": 0.96987087517934,
+ "acc_fault": 0.6599713055954088,
+ "acc_edit": 0.9440459110473458,
+ "gap": 0.30989956958393117,
+ "G": 0.9166666666666669,
+ "D": 0.011111111111111112,
+ "S": 0.9055555555555558,
+ "hard_pass": true,
+ "D_ood": -0.3342898134863701,
+ "ood_agree_clean_edit": 0.6901004304160688,
+ "l0": 4959,
+ "frac_changed": 0.8317678631331767,
+ "l2_delta": 1.7027308170653845,
+ "changed_per_tensor": {
+  "L1.W": 2664,
+  "L1.b": 45,
+  "L2.W": 1800,
+  "L2.b": 40,
+  "out.W": 400,
+  "out.b": 10
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

@@ -1,0 +1,38 @@
+{
+ "editor": "es",
+ "category": "search",
+ "episode": "dev-teacher_mlp-s0-dead_units-f1",
+ "target": "teacher_mlp",
+ "clean_seed": 0,
+ "families": [
+  "dead_units"
+ ],
+ "arm": "k384",
+ "probes_budget": 384,
+ "probes_used": 384,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.17,
+ "acc_clean": 0.90325,
+ "acc_fault": 0.592,
+ "acc_edit": 0.59475,
+ "gap": 0.31125,
+ "G": 0.008835341365461944,
+ "D": 0.01862527716186253,
+ "S": -0.009789935796400586,
+ "hard_pass": true,
+ "D_ood": -0.007499999999999951,
+ "ood_agree_clean_edit": 0.6305,
+ "l0": 461,
+ "frac_changed": 0.038706968933669185,
+ "l2_delta": 2.3267552984785915,
+ "changed_per_tensor": {
+  "L1.b": 10,
+  "L2.W": 430,
+  "out.W": 21
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

@@ -1,0 +1,36 @@
+{
+ "editor": "structured_search",
+ "category": "search",
+ "episode": "dev-modp_tf-s0-qk_flip-f1",
+ "target": "modp_tf",
+ "clean_seed": 0,
+ "families": [
+  "qk_flip"
+ ],
+ "arm": "dsl_k8",
+ "probes_budget": 8,
+ "probes_used": 8,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.06,
+ "acc_clean": 1.0,
+ "acc_fault": 0.6195426195426196,
+ "acc_edit": 0.6174636174636174,
+ "gap": 0.3804573804573804,
+ "G": -0.0054644808743170865,
+ "D": 0.010067114093959731,
+ "S": -0.015531594968276817,
+ "hard_pass": true,
+ "D_ood": 0.004158004158004158,
+ "ood_agree_clean_edit": 0.6174636174636174,
+ "l0": 1984,
+ "frac_changed": 0.04366197183098591,
+ "l2_delta": 0.36856693268518825,
+ "changed_per_tensor": {
+  "unembed.W": 1984
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

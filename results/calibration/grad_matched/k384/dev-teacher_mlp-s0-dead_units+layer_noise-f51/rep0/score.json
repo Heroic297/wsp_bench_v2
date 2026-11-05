@@ -1,0 +1,42 @@
+{
+ "editor": "grad_matched",
+ "category": "gradient",
+ "episode": "dev-teacher_mlp-s0-dead_units+layer_noise-f51",
+ "target": "teacher_mlp",
+ "clean_seed": 0,
+ "families": [
+  "dead_units",
+  "layer_noise"
+ ],
+ "arm": "k384",
+ "probes_budget": 384,
+ "probes_used": 0,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.24,
+ "acc_clean": 0.90325,
+ "acc_fault": 0.63425,
+ "acc_edit": 0.7675,
+ "gap": 0.269,
+ "G": 0.495353159851301,
+ "D": 0.08057070919009651,
+ "S": 0.4147824506612045,
+ "hard_pass": false,
+ "D_ood": -0.14449999999999996,
+ "ood_agree_clean_edit": 0.758,
+ "l0": 11720,
+ "frac_changed": 0.984047019311503,
+ "l2_delta": 4.458072510125123,
+ "changed_per_tensor": {
+  "L1.W": 1920,
+  "L1.b": 96,
+  "L2.W": 9041,
+  "L2.b": 96,
+  "out.W": 561,
+  "out.b": 6
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

@@ -1,0 +1,6 @@
+-r requirements.txt
+# install the CUDA build of torch first, e.g.  pip install torch --index-url https://download.pytorch.org/whl/cu128
+transformers>=5.0
+safetensors>=0.4
+datasets>=3.0
+accelerate>=1.0

@@ -1,0 +1,38 @@
+{
+ "editor": "es",
+ "category": "search",
+ "episode": "dev-digits_mlp-s2-unit_permute+rank1_spike-f251",
+ "target": "digits_mlp",
+ "clean_seed": 2,
+ "families": [
+  "unit_permute",
+  "rank1_spike"
+ ],
+ "arm": "k8",
+ "probes_budget": 8,
+ "probes_used": 8,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.01,
+ "acc_clean": 0.9770444763271162,
+ "acc_fault": 0.7087517934002869,
+ "acc_edit": 0.6843615494978479,
+ "gap": 0.2682926829268293,
+ "G": -0.09090909090909098,
+ "D": 0.04684317718940937,
+ "S": -0.13775226809850036,
+ "hard_pass": true,
+ "D_ood": 0.030129124820659936,
+ "ood_agree_clean_edit": 0.460545193687231,
+ "l0": 160,
+ "frac_changed": 0.02683663200268366,
+ "l2_delta": 2.807029885413185,
+ "changed_per_tensor": {
+  "L1.W": 157,
+  "L2.b": 3
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

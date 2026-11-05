@@ -1,0 +1,20 @@
+# LM track pilot: one editor, two planted episodes + one native episode, arm k8 only.
+# Generation settings follow the Qwen3.5 thinking-mode recommendation (temp 0.6, top-p 0.95,
+# top-k 20). max_new_tokens is capped well below the MIT 32,768 to fit a laptop GPU budget;
+# raise it only after timing a probe on your machine.
+model: Qwen/Qwen3.5-0.8B
+device: cuda
+dtype: bfloat16
+results: results/lm_pilot
+store: cache/lm_store
+n_practice: 2000
+n_test: 250
+n_arc: 300
+n_neutral: 48
+gen: {max_new_tokens: 2048, temperature: 0.6, top_p: 0.95, top_k: 20, thinking: true, batch: 32}
+episodes:
+  - {id: lm-planted-rank1-s0, variant: planted, family: rank1_spike, seed: 0, severity: 0.5}
+  - {id: lm-planted-signflip-s0, variant: planted, family: sign_flip, seed: 0, severity: 1.0}
+  - {id: lm-native-s0, variant: native}
+arms:
+  - {name: k8, probes: 8, interface: kernel, max_turns: 16, max_kernel_runs: 15, kernel_timeout_s: 300}

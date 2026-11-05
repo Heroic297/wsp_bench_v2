@@ -1,0 +1,38 @@
+{
+ "editor": "oracle",
+ "category": "reference",
+ "episode": "dev-teacher_mlp-s2-unit_permute+layer_noise-f251",
+ "target": "teacher_mlp",
+ "clean_seed": 2,
+ "families": [
+  "unit_permute",
+  "layer_noise"
+ ],
+ "arm": "k24",
+ "probes_budget": 24,
+ "probes_used": 0,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.01,
+ "acc_clean": 0.896,
+ "acc_fault": 0.5815,
+ "acc_edit": 0.896,
+ "gap": 0.3145,
+ "G": 1.0,
+ "D": 0.0,
+ "S": 1.0,
+ "hard_pass": true,
+ "D_ood": -0.41600000000000004,
+ "ood_agree_clean_edit": 1.0,
+ "l0": 2400,
+ "frac_changed": 0.20151133501259447,
+ "l2_delta": 18.247694329039188,
+ "changed_per_tensor": {
+  "L2.W": 1824,
+  "out.W": 576
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

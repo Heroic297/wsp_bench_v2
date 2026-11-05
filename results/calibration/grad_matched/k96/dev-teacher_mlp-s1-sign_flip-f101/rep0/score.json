@@ -1,0 +1,41 @@
+{
+ "editor": "grad_matched",
+ "category": "gradient",
+ "episode": "dev-teacher_mlp-s1-sign_flip-f101",
+ "target": "teacher_mlp",
+ "clean_seed": 1,
+ "families": [
+  "sign_flip"
+ ],
+ "arm": "k96",
+ "probes_budget": 96,
+ "probes_used": 0,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.27,
+ "acc_clean": 0.89075,
+ "acc_fault": 0.59625,
+ "acc_edit": 0.82925,
+ "gap": 0.2945000000000001,
+ "G": 0.7911714770797963,
+ "D": 0.047726249437190456,
+ "S": 0.7434452276426058,
+ "hard_pass": true,
+ "D_ood": -0.22050000000000003,
+ "ood_agree_clean_edit": 0.8355,
+ "l0": 11909,
+ "frac_changed": 0.9999160369437448,
+ "l2_delta": 4.356965256193861,
+ "changed_per_tensor": {
+  "L1.W": 1920,
+  "L1.b": 96,
+  "L2.W": 9215,
+  "L2.b": 96,
+  "out.W": 576,
+  "out.b": 6
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

@@ -1,0 +1,39 @@
+{
+ "editor": "es",
+ "category": "search",
+ "episode": "dev-modp_tf-s2-sign_flip+qk_flip-f251",
+ "target": "modp_tf",
+ "clean_seed": 2,
+ "families": [
+  "sign_flip",
+  "qk_flip"
+ ],
+ "arm": "k24",
+ "probes_budget": 24,
+ "probes_used": 24,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.1,
+ "acc_clean": 0.9916839916839917,
+ "acc_fault": 0.6195426195426196,
+ "acc_edit": 0.6091476091476091,
+ "gap": 0.3721413721413721,
+ "G": -0.027932960893854903,
+ "D": 0.06040268456375839,
+ "S": -0.0883356454576133,
+ "hard_pass": false,
+ "D_ood": 0.004158004158004158,
+ "ood_agree_clean_edit": 0.6174636174636174,
+ "l0": 392,
+ "frac_changed": 0.008626760563380282,
+ "l2_delta": 1.8724477870548868,
+ "changed_per_tensor": {
+  "embed.W": 102,
+  "attn.WQ": 201,
+  "unembed.W": 89
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

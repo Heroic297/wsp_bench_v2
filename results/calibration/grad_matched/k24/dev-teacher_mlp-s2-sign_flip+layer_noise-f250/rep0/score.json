@@ -1,0 +1,42 @@
+{
+ "editor": "grad_matched",
+ "category": "gradient",
+ "episode": "dev-teacher_mlp-s2-sign_flip+layer_noise-f250",
+ "target": "teacher_mlp",
+ "clean_seed": 2,
+ "families": [
+  "sign_flip",
+  "layer_noise"
+ ],
+ "arm": "k24",
+ "probes_budget": 24,
+ "probes_used": 0,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.26,
+ "acc_clean": 0.896,
+ "acc_fault": 0.57875,
+ "acc_edit": 0.78625,
+ "gap": 0.31725000000000003,
+ "G": 0.6540583136327817,
+ "D": 0.07511520737327189,
+ "S": 0.5789431062595097,
+ "hard_pass": false,
+ "D_ood": -0.20599999999999996,
+ "ood_agree_clean_edit": 0.8115,
+ "l0": 11910,
+ "frac_changed": 1.0,
+ "l2_delta": 3.3178478797978066,
+ "changed_per_tensor": {
+  "L1.W": 1920,
+  "L1.b": 96,
+  "L2.W": 9216,
+  "L2.b": 96,
+  "out.W": 576,
+  "out.b": 6
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": 0.0,
+ "family_correct": false,
+ "diagnosis_given": false
+}

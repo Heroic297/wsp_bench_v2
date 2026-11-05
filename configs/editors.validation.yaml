@@ -1,0 +1,11 @@
+editors:
+  noop: {kind: scripted}
+  oracle: {kind: scripted}
+  es: {kind: scripted}
+  structured_search: {kind: scripted}
+  heuristic_suite: {kind: scripted}
+  grad_matched: {kind: scripted}
+  luna_relay:
+    kind: relay
+    parallel: 8
+    timeout_s: 14400

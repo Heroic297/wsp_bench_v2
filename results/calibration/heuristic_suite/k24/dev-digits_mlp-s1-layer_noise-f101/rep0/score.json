@@ -1,0 +1,37 @@
+{
+ "editor": "heuristic_suite",
+ "category": "heuristic",
+ "episode": "dev-digits_mlp-s1-layer_noise-f101",
+ "target": "digits_mlp",
+ "clean_seed": 1,
+ "families": [
+  "layer_noise"
+ ],
+ "arm": "k24",
+ "probes_budget": 24,
+ "probes_used": 7,
+ "interface": "scripted",
+ "rep": 0,
+ "wall_s": 0.01,
+ "acc_clean": 0.96987087517934,
+ "acc_fault": 0.6226685796269728,
+ "acc_edit": 0.5868005738880918,
+ "gap": 0.34720229555236726,
+ "G": -0.103305785123967,
+ "D": 0.0625,
+ "S": -0.165805785123967,
+ "hard_pass": false,
+ "D_ood": -0.010043041606886738,
+ "ood_agree_clean_edit": 0.5954088952654233,
+ "l0": 2784,
+ "frac_changed": 0.46695739684669574,
+ "l2_delta": 0.8118570024023498,
+ "changed_per_tensor": {
+  "L2.W": 2304,
+  "out.W": 480
+ },
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": null,
+ "family_correct": false,
+ "diagnosis_given": false
+}
