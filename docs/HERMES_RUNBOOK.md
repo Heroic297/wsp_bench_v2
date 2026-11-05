@@ -128,7 +128,7 @@ pip install -r requirements-lm.txt
 pip install flash-linear-attention causal-conv1d || echo "optional fast kernels failed; continuing (slower)"
 python -c "import torch;print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))"
 python -m wsp2.lm.run --smoke
-python -m wsp2.lm.run --gpu-check --model Qwen/Qwen3.5-0.8B
+python -m wsp2.lm.run --gpu-check --model Qwen/Qwen3.5-0.8B     # includes a rank-1 fault severity sweep
 python -m wsp2.lm.run --gpu-check --model Qwen/Qwen3.5-4B
 python -m wsp2.lm.run --gpu-check --model Qwen/Qwen3.5-9B               # may not fit; an OOM is a result, report it
 ```
