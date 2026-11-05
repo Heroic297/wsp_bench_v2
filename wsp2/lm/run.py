@@ -1,6 +1,7 @@
 """LM-track driver.
 
   python -m wsp2.lm.run --smoke                                  # CPU plumbing check, tiny random Qwen3.5
+  python -m wsp2.lm.run --gpu-check [--model Qwen/Qwen3.5-0.8B]  # real weights on the GPU, no editor
   python -m wsp2.lm.run --config configs/lm_pilot.yaml --editors configs/editors.yaml --only <editor>
 """
 from __future__ import annotations
@@ -93,13 +94,59 @@ def build_ctx(cfg, work):
     return ctx
 
 
+def gpu_check(cfg_path, model_id=None):
+    """Real-weights check on the GPU (no editor, no API cost): load, export the editable store,
+    time a few thinking-mode generations, measure ARC-Easy before/after a planted fault and after
+    restoring the store. Writes results/gpucheck_<model>.json."""
+    import time
+    import torch
+    cfg = yaml.safe_load(Path(cfg_path).read_text())
+    mid = model_id or cfg["model"]
+    t0 = time.time()
+    model, tok = T.load_model(mid, cfg.get("device", "cuda"), cfg.get("dtype", "bfloat16"))
+    rep = {"model": mid, "load_s": round(time.time() - t0, 1),
+           "vram_gb": round(torch.cuda.memory_allocated() / 2**30, 2) if torch.cuda.is_available() else None}
+    names = T.editable_names(model)
+    store = Path(tempfile.mkdtemp()) / "store"
+    t0 = time.time(); T.export_store(model, store)
+    rep.update(editable_tensors=len(names), export_s=round(time.time() - t0, 1))
+    arc = T.arc_easy(60, 13)
+    rep["arc_clean"] = T.arc_acc(model, tok, arc)
+    g = T.GenCfg(**{**cfg.get("gen", {}), "max_new_tokens": 512, "batch": 8})
+    items = T.gsm8k("test", 8, 11)
+    t0 = time.time(); outs = T.generate(model, tok, items, g)
+    dt = time.time() - t0
+    rep.update(gen_s=round(dt, 1), gen_tok_per_s=round(sum(o["tokens"] for o in outs) / dt, 1),
+               gsm8k_8_correct=sum(o["correct"] for o in outs), hit_limit=sum(o["hit_limit"] for o in outs))
+    faulted, truth = T.plant_lm(model, "rank1_spike", 0, 0.5)
+    params = dict(model.named_parameters())
+    orig = {n: params[n].detach().float().cpu().numpy() for n in faulted}
+    # fp16 store round-trip error vs the in-memory bf16 weights (tiny values can flush to 0)
+    rep["store_roundtrip_max_abs_err"] = float(max(np.abs(np.load(store / f"{n}.npy").astype(np.float32) - orig[n]).max()
+                                               for n in faulted))
+    T.apply_weights(model, faulted)
+    rep["arc_faulted"] = T.arc_acc(model, tok, arc)
+    rep["fault"] = {k: v for k, v in truth.items() if isinstance(v, (str, int, float, list))}
+    T.apply_weights(model, orig)
+    rep["arc_restored"] = T.arc_acc(model, tok, arc)
+    rep["ok"] = bool(abs(rep["arc_restored"] - rep["arc_clean"]) < 1e-9 and rep["arc_faulted"] < rep["arc_clean"])
+    out = Path("results") / f"gpucheck_{mid.split('/')[-1]}.json"
+    out.parent.mkdir(exist_ok=True); out.write_text(json.dumps(rep, indent=1, default=str))
+    shutil.rmtree(store.parent, ignore_errors=True)
+    print(json.dumps(rep, indent=1, default=str))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--gpu-check", action="store_true", help="real weights on the GPU, no editor")
+    ap.add_argument("--model", help="override the model id for --gpu-check")
     ap.add_argument("--config"); ap.add_argument("--editors"); ap.add_argument("--only", nargs="*")
     a = ap.parse_args(argv)
     if a.smoke:
         smoke(); return
+    if a.gpu_check:
+        gpu_check(a.config or "configs/lm_pilot.yaml", a.model); return
     from .episode_lm import LMEpisode
     cfg = yaml.safe_load(Path(a.config).read_text())
     eds = yaml.safe_load(Path(a.editors).read_text())["editors"]

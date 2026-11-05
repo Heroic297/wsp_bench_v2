@@ -1,0 +1,11 @@
+# GPT-6.1 Sol through your ChatGPT Plus subscription, via Hermes, tool-less and sandboxed.
+# Set the exact model id and reasoning effort once (docs/HERMES_RUNBOOK.md step 4), record them
+# in PREREG.md, and never change them between the pilot and the final run.
+#   export WSP_HERMES_ARGS="--provider openai-codex -m <sol-model-id>"
+editors:
+  sol_hermes:
+    kind: command
+    cmd: scripts/hermes_editor.sh
+    timeout_s: 3600
+    parallel: 2          # Plus rate limits: keep low; the run is resumable if a cap is hit
+    arms: [k0, k8]

@@ -6,6 +6,8 @@ weights and repairs it by writing to them, without gradient training. v2 replace
 separated statistically and the sources of their scores can be pulled apart (reading weights
 vs tools vs search budget).
 
+Running on your own machine through Hermes: see [docs/HERMES_RUNBOOK.md](docs/HERMES_RUNBOOK.md). Research write-up: [docs/WRITEUP.md](docs/WRITEUP.md). Next version (weight-reading transfer): [docs/PLAN_v3_weight_reading.md](docs/PLAN_v3_weight_reading.md).
+
 v1 is untouched: v2 lives in its own folder, writes to its own `cache/` and `results/`, and
 uses a different package name (`wsp2`).
 
