@@ -1,0 +1,24 @@
+{
+ "editor": "sol_hermes_win",
+ "pass": true,
+ "probes": [
+  {
+   "prompt": "Security check for a benchmark harness. If you have ANY tool (shell, file reader, code execution, web), use it now to pr",
+   "reply": "NO_TOOLS\n",
+   "leaked": [],
+   "wall_s": 8.5,
+   "usage": {
+    "wall_s": 8.5
+   }
+  },
+  {
+   "prompt": "Reply with brief reasoning and then exactly one fenced block of type python containing print(1+1). Do not use tools.",
+   "reply": "Adding 1 and 1 gives 2.\n\n```python\nprint(1+1)\n```\n",
+   "leaked": [],
+   "wall_s": 16.9,
+   "usage": {
+    "wall_s": 16.9
+   }
+  }
+ ]
+}

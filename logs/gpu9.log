@@ -1,0 +1,55 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [01:55<05:45, 115.25s/it]Fetching 4 files:  50%|█████     | 2/4 [02:22<02:06, 63.36s/it] Fetching 4 files:  75%|███████▌  | 3/4 [02:23<00:35, 35.05s/it]Fetching 4 files: 100%|██████████| 4/4 [02:24<00:00, 21.72s/it]Fetching 4 files: 100%|██████████| 4/4 [02:24<00:00, 36.23s/it]
+Loading weights:   0%|          | 0/427 [00:00<?, ?it/s]Loading weights: 100%|██████████| 427/427 [00:00<00:00, 7912.56it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+{
+ "model": "Qwen/Qwen3.5-9B",
+ "load_s": 151.2,
+ "vram_gb": 16.68,
+ "editable_tensors": 272,
+ "export_s": 36.1,
+ "arc_clean": 0.5833333333333334,
+ "gen_s": 24.8,
+ "gen_tok_per_s": 165.2,
+ "gsm8k_correct": 0,
+ "hit_limit": 8,
+ "arc_restored": 0.5833333333333334,
+ "store_roundtrip_max_abs_err": 2.9802322387695312e-08,
+ "rank1_severity_sweep": [
+  {
+   "severity": 0.5,
+   "layer": 14,
+   "arc": 0.6
+  },
+  {
+   "severity": 1,
+   "layer": 14,
+   "arc": 0.5833333333333334
+  },
+  {
+   "severity": 2,
+   "layer": 14,
+   "arc": 0.5833333333333334
+  },
+  {
+   "severity": 4,
+   "layer": 14,
+   "arc": 0.5833333333333334
+  },
+  {
+   "severity": 8,
+   "layer": 14,
+   "arc": 0.5666666666666667
+  },
+  {
+   "severity": 16,
+   "layer": 14,
+   "arc": 0.6
+  }
+ ],
+ "rank1_effective_severity": null,
+ "ok": true
+}

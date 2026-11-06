@@ -1,0 +1,30 @@
+{
+ "python": "3.12.3",
+ "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "cwd": "/home/oweng/wsp_bench_v2",
+ "cpu_count": 24,
+ "wsl": true,
+ "bwrap": true,
+ "ram_gb": 31.5,
+ "nvidia_smi": "NVIDIA GeForce RTX 5090 Laptop GPU, 24463 MiB, 610.74, 12.0",
+ "torch": "2.15.0+cu132",
+ "cuda_available": true,
+ "gpu": {
+  "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "vram_gb": 23.9,
+  "capability": "12.0",
+  "torch_cuda": "13.2",
+  "bf16": true
+ },
+ "transformers": null,
+ "vllm": null,
+ "safetensors": null,
+ "accelerate": null,
+ "recommendation": {
+  "small_net_track": "CPU is enough (all three targets train in < 1 min each).",
+  "lm_track": "Qwen/Qwen3.5-0.8B in bf16 (~1.6 GB weights). Batched HF generation for probes; vLLM under WSL2 for faster final evaluation. Leave >= 8 GB VRAM headroom for KV cache.",
+  "lm_batch": 32,
+  "isolation": "bwrap available: kernel runs are namespace-isolated with no network."
+ }
+}
