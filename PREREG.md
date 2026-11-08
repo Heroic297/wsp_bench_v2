@@ -18,6 +18,8 @@ search-equivalent budget against (1+1)-ES and structured search).
 Contenders (fixed list): GPT-6 Astra, Grok 4.7, Gemini 4 Argon, GPT-6.1 Terra, GPT-6.1 Sol,
 Claude Opus 5.5, DeepSeek V4.1 Flash. Exact model ids, endpoints, reasoning-effort settings,
 max output tokens per reply: TBD (record in configs/editors.yaml and copy here).
+GPT-6.1 Sol (editor `sol_hermes_win`): provider `openai-codex`, model id `gpt-6.1-sol`,
+reasoning effort `high` (recorded 2026-11-05, Phase 0 step 4).
 Provider-side tools disabled for all contenders: yes / TBD.
 References: noop, oracle, random_search, es, structured_search, heuristic_suite (all
 categories reported separately); grad_matched and grad_full are gradient training and are

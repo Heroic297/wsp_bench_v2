@@ -1,0 +1,48 @@
+{
+ "model": "Qwen/Qwen3.5-9B",
+ "load_s": 151.2,
+ "vram_gb": 16.68,
+ "editable_tensors": 272,
+ "export_s": 36.1,
+ "arc_clean": 0.5833333333333334,
+ "gen_s": 24.8,
+ "gen_tok_per_s": 165.2,
+ "gsm8k_correct": 0,
+ "hit_limit": 8,
+ "arc_restored": 0.5833333333333334,
+ "store_roundtrip_max_abs_err": 2.9802322387695312e-08,
+ "rank1_severity_sweep": [
+  {
+   "severity": 0.5,
+   "layer": 14,
+   "arc": 0.6
+  },
+  {
+   "severity": 1,
+   "layer": 14,
+   "arc": 0.5833333333333334
+  },
+  {
+   "severity": 2,
+   "layer": 14,
+   "arc": 0.5833333333333334
+  },
+  {
+   "severity": 4,
+   "layer": 14,
+   "arc": 0.5833333333333334
+  },
+  {
+   "severity": 8,
+   "layer": 14,
+   "arc": 0.5666666666666667
+  },
+  {
+   "severity": 16,
+   "layer": 14,
+   "arc": 0.6
+  }
+ ],
+ "rank1_effective_severity": null,
+ "ok": true
+}
