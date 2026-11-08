@@ -1,0 +1,51 @@
+{
+ "episode": "dev-teacher_mlp-s1-layer_noise-f101",
+ "arm": "k8",
+ "probes_budget": 8,
+ "interface": "kernel",
+ "turns": 14,
+ "kernel_runs": 9,
+ "probes_used": 4,
+ "end_reason": "turn budget exhausted",
+ "audit_flags": [
+  {
+   "turn": 10,
+   "flags": [
+    "possible_forward_pass"
+   ]
+  }
+ ],
+ "tokens_in": 0,
+ "tokens_out": 0,
+ "wall_s": 409.2,
+ "labels_revealed": 72,
+ "families": [
+  "layer_noise"
+ ],
+ "acc_clean": 0.8905,
+ "acc_fault": 0.617,
+ "acc_edit": 0.617,
+ "gap": 0.27349999999999997,
+ "G": 0.0,
+ "D": 0.0,
+ "S": 0.0,
+ "hard_pass": true,
+ "D_ood": 0.0,
+ "ood_agree_clean_edit": 0.641,
+ "l0": 0,
+ "frac_changed": 0.0,
+ "l2_delta": 0.0,
+ "changed_per_tensor": {},
+ "loc_tensor_f1": 0.0,
+ "loc_unit_f1": null,
+ "family_correct": false,
+ "diagnosis_given": false,
+ "repair": false,
+ "harm": false,
+ "editor": "sol_hermes_win",
+ "category": "llm",
+ "target": "teacher_mlp",
+ "clean_seed": 1,
+ "rep": 0,
+ "model": "scripts/hermes_editor_win.sh"
+}

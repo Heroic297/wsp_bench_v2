@@ -1,0 +1,53 @@
+{
+ "episode": "dev-modp_tf-s2-head_perm-f201",
+ "arm": "k8",
+ "probes_budget": 8,
+ "interface": "kernel",
+ "turns": 7,
+ "kernel_runs": 4,
+ "probes_used": 2,
+ "end_reason": "submitted",
+ "audit_flags": [
+  {
+   "turn": 3,
+   "flags": [
+    "possible_forward_pass"
+   ]
+  }
+ ],
+ "tokens_in": 0,
+ "tokens_out": 0,
+ "wall_s": 96.3,
+ "labels_revealed": 24,
+ "families": [
+  "head_perm"
+ ],
+ "acc_clean": 1.0,
+ "acc_fault": 0.16424116424116425,
+ "acc_edit": 1.0,
+ "gap": 0.8357588357588357,
+ "G": 1.0,
+ "D": 0.0,
+ "S": 1.0,
+ "hard_pass": true,
+ "D_ood": -0.83991683991684,
+ "ood_agree_clean_edit": 1.0,
+ "l0": 2048,
+ "frac_changed": 0.04507042253521127,
+ "l2_delta": 7.592010405246172,
+ "changed_per_tensor": {
+  "attn.WO": 2048
+ },
+ "loc_tensor_f1": 1.0,
+ "loc_unit_f1": 1.0,
+ "family_correct": true,
+ "diagnosis_given": true,
+ "repair": true,
+ "harm": false,
+ "editor": "sol_hermes_win",
+ "category": "llm",
+ "target": "modp_tf",
+ "clean_seed": 2,
+ "rep": 0,
+ "model": "scripts/hermes_editor_win.sh"
+}
