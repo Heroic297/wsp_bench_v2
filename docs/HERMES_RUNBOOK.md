@@ -237,7 +237,10 @@ W = wsl.exe -d Ubuntu -- /home/oweng/wsp_bench_v2/scripts/in_env.sh
    W bg pilotref python -m wsp2 run --config configs/pilot.yaml --editors configs/editors.scripted.yaml --only noop oracle heuristic_suite structured_search es grad_matched
 4. W python -m wsp2 report --results results/pilot
    W bash -c 'grep -h audit_flags -r results/pilot --include=score.json'
-5. W bash -c 'git checkout -b runs/laptop-pilot && git add -f results/pilot/report logs/pilot.log logs/pilotref.log && git commit -m "Sol pilot from laptop" && git push -u origin runs/laptop-pilot'
+   After both pilot jobs finish (not during, so timings stay clean), re-run the updated GPU
+   checks one after another: W bg gpu08 python -m wsp2.lm.run --gpu-check --model Qwen/Qwen3.5-0.8B
+   then the same for Qwen/Qwen3.5-4B. Report each results/gpucheck_*.json verbatim.
+5. W bash -c 'git checkout -b runs/laptop-pilot && git add -f results/pilot/report results/gpucheck_*.json logs/pilot.log logs/pilotref.log logs/gpu08.log logs/gpu4.log && git commit -m "Sol pilot from laptop" && git push -u origin runs/laptop-pilot'
 6. Report: the editor x arm table from results/pilot/report/report.md verbatim, every audit flag,
    every editor error or retry in logs/pilot.log, total wall time, and any usage-cap pauses. STOP.
 ````
