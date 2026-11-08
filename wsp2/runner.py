@@ -133,4 +133,8 @@ def run_matrix(specs, arms, editors: dict, out_root, cache="cache", reps=1, work
 
 def collect(out_root) -> list[dict]:
     from .scoring import derive
-    return [derive(json.loads(p.read_text())) for p in sorted(Path(out_root).rglob("score.json"))]
+    recs = [derive(json.loads(p.read_text())) for p in sorted(Path(out_root).rglob("score.json"))]
+    if not recs and (Path(out_root) / "report" / "records.jsonl").exists():
+        # pushed results branches carry only the report; fall back to its records
+        recs = [derive(json.loads(l)) for l in (Path(out_root) / "report" / "records.jsonl").read_text().splitlines() if l]
+    return recs
