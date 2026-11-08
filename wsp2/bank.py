@@ -105,3 +105,47 @@ def materialize(spec: EpisodeSpec, root: str | Path = "cache", min_gap: float = 
 
 def file_sha256(path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+# --------------------------------------------------------------------------- frozen bank
+
+def _npz_digest(h, path):
+    """Hash array contents, not the zip container (savez timestamps make file bytes unstable)."""
+    z = np.load(path, allow_pickle=False)
+    for k in sorted(z.files):
+        a = z[k]
+        h.update(k.encode()); h.update(str(a.dtype).encode()); h.update(str(a.shape).encode())
+        h.update(np.ascontiguousarray(a).tobytes())
+
+
+def episode_digest(spec: EpisodeSpec, root: str | Path = "cache") -> str:
+    """Content hash of everything that defines an episode: clean target (weights + data splits),
+    planted fault, truth and meta. Clean-target training is not bit-reproducible across CPUs, so
+    the bank must be generated once on the execution machine and pinned by these digests."""
+    root = Path(root)
+    h = hashlib.sha256()
+    _npz_digest(h, root / "targets" / f"{spec.target}_s{spec.clean_seed}.npz")
+    d = root / "episodes" / spec.id
+    _npz_digest(h, d / "fault.npz")
+    h.update((d / "truth.json").read_bytes()); h.update((d / "meta.json").read_bytes())
+    return h.hexdigest()
+
+
+def write_manifest(specs, root, path):
+    eps = {s.id: episode_digest(s, root) for s in specs}
+    body = json.dumps(eps, indent=1, sort_keys=True)
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(json.dumps({"bank_sha256": hashlib.sha256(body.encode()).hexdigest(),
+                                      "episodes": eps}, indent=1, sort_keys=True))
+    return path
+
+
+def check_manifest(specs, root, path):
+    """Exit unless every admitted episode matches the pinned manifest exactly."""
+    m = json.loads(Path(path).read_text())["episodes"]
+    have = {s.id for s in specs}
+    bad = sorted(set(m) ^ have)
+    bad += [s.id for s in specs if s.id in m and episode_digest(s, root) != m[s.id]]
+    if bad:
+        raise SystemExit(f"bank does not match manifest {path}: {len(bad)} episodes differ "
+                         f"(first: {bad[:3]}). Refusing to run.")

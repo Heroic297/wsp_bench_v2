@@ -94,7 +94,7 @@ def build_ctx(cfg, work):
     return ctx
 
 
-def gpu_check(cfg_path, model_id=None, arc_n=60, gen_n=8):
+def gpu_check(cfg_path, model_id=None, arc_n=200, gen_n=8):
     """Real-weights check on the GPU (no editor, no API cost): load, export the editable store,
     time a few thinking-mode generations, measure ARC-Easy before/after a planted fault and after
     restoring the store. Writes results/gpucheck_<model>.json."""
@@ -112,32 +112,44 @@ def gpu_check(cfg_path, model_id=None, arc_n=60, gen_n=8):
     rep.update(editable_tensors=len(names), export_s=round(time.time() - t0, 1))
     arc = T.arc_easy(arc_n, 13)
     rep["arc_clean"] = T.arc_acc(model, tok, arc)
-    g = T.GenCfg(**{**cfg.get("gen", {}), "max_new_tokens": 512, "batch": 8})
+    # Generation: thinking mode at the pilot budget, plus a no-thinking control. (Phase 0 used 512
+    # tokens with thinking on, and every reply hit the limit before answering.)
     items = T.gsm8k("test", gen_n, 11)
-    t0 = time.time(); outs = T.generate(model, tok, items, g)
-    dt = time.time() - t0
-    rep.update(gen_s=round(dt, 1), gen_tok_per_s=round(sum(o["tokens"] for o in outs) / dt, 1),
-               gsm8k_correct=sum(o["correct"] for o in outs), hit_limit=sum(o["hit_limit"] for o in outs))
-    # Severity sweep for the planted rank-1 fault: the LM pilot severities must be calibrated on the
-    # real model (as the small-net bank is), because a spike that is too small changes nothing.
+    for tag, over in (("think", {"max_new_tokens": int(cfg.get("gen", {}).get("max_new_tokens", 2048))}),
+                      ("nothink", {"max_new_tokens": 512, "thinking": False})):
+        g = T.GenCfg(**{**cfg.get("gen", {}), **over, "batch": 8})
+        t0 = time.time(); outs = T.generate(model, tok, items, g)
+        dt = time.time() - t0
+        rep[f"gen_{tag}"] = {"max_new_tokens": g.max_new_tokens, "s": round(dt, 1),
+                             "tok_per_s": round(sum(o["tokens"] for o in outs) / dt, 1),
+                             "gsm8k_correct": sum(o["correct"] for o in outs), "n": len(outs),
+                             "hit_limit": sum(o["hit_limit"] for o in outs)}
+    # Severity sweeps for every LM fault family. Faults must be calibrated on the real model (as the
+    # small-net bank is): Phase 0 showed a random rank-1 spike barely moves ARC even at 64x the
+    # spectral norm. "effective" = first severity that costs >= 0.10 ARC accuracy (with arc_n=200,
+    # the binomial SE of a difference is about 0.05).
     params = dict(model.named_parameters())
-    sweep, err, restored_ok = [], 0.0, True
-    for sev in (0.5, 1, 2, 4, 8, 16):
-        faulted, truth = T.plant_lm(model, "rank1_spike", 0, sev)
-        orig = {n: params[n].detach().float().cpu().numpy() for n in faulted}
-        err = max(err, float(max(np.abs(np.load(store / f"{n}.npy").astype(np.float32) - orig[n]).max()
-                                 for n in faulted)))
-        T.apply_weights(model, faulted)
-        acc = T.arc_acc(model, tok, arc)
-        T.apply_weights(model, orig)
-        sweep.append({"severity": sev, "layer": truth.get("layer"), "arc": acc})
-        if acc <= rep["arc_clean"] - 0.15:
-            break
+    sweeps, err = {}, 0.0
+    grid = {"rank1_spike": (1, 4, 16, 64), "sign_flip": (1, 2, 4, 8), "head_scale": (0.25, 0.5, 1, 2)}
+    for fam, sevs in grid.items():
+        sw = []
+        for sev in sevs:
+            faulted, truth = T.plant_lm(model, fam, 0, sev)
+            orig = {n: params[n].detach().float().cpu().numpy() for n in faulted}
+            err = max(err, float(max(np.abs(np.load(store / f"{n}.npy").astype(np.float32) - orig[n]).max()
+                                     for n in faulted)))
+            T.apply_weights(model, faulted)
+            acc = T.arc_acc(model, tok, arc)
+            T.apply_weights(model, orig)
+            sw.append({"severity": sev, "layer": truth.get("layer"), "arc": acc})
+            if acc <= rep["arc_clean"] - 0.10:
+                break
+        sweeps[fam] = sw
+        eff = [x["severity"] for x in sw if x["arc"] <= rep["arc_clean"] - 0.10]
+        rep[f"{fam}_effective_severity"] = eff[0] if eff else None
     rep["arc_restored"] = T.arc_acc(model, tok, arc)
     rep["store_roundtrip_max_abs_err"] = err
-    rep["rank1_severity_sweep"] = sweep
-    eff = [x["severity"] for x in sweep if x["arc"] <= rep["arc_clean"] - 0.15]
-    rep["rank1_effective_severity"] = eff[0] if eff else None
+    rep["severity_sweeps"] = sweeps
     rep["ok"] = bool(abs(rep["arc_restored"] - rep["arc_clean"]) < 1e-9)
     out = Path("results") / f"gpucheck_{mid.split('/')[-1]}.json"
     out.parent.mkdir(exist_ok=True); out.write_text(json.dumps(rep, indent=1, default=str))
@@ -150,7 +162,7 @@ def main(argv=None):
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--gpu-check", action="store_true", help="real weights on the GPU, no editor")
     ap.add_argument("--model", help="override the model id for --gpu-check")
-    ap.add_argument("--arc-n", type=int, default=60); ap.add_argument("--gen-n", type=int, default=8)
+    ap.add_argument("--arc-n", type=int, default=200); ap.add_argument("--gen-n", type=int, default=8)
     ap.add_argument("--config"); ap.add_argument("--editors"); ap.add_argument("--only", nargs="*")
     a = ap.parse_args(argv)
     if a.smoke:

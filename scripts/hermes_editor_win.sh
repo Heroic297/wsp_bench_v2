@@ -14,7 +14,8 @@
 #   WSP_EDITOR_HOME_WIN  Windows path of the editor's Hermes home (default: %LOCALAPPDATA%\hermes-wspeditor)
 set -euo pipefail
 
-win_env() { cmd.exe /d /c "echo %$1%" 2>/dev/null | tr -d '\r'; }
+# </dev/null: cmd.exe otherwise drains the prompt piped into this script.
+win_env() { cmd.exe /d /c "echo %$1%" </dev/null 2>/dev/null | tr -d '\r'; }
 LOCALAPPDATA_WIN="${LOCALAPPDATA_WIN:-$(win_env LOCALAPPDATA)}"
 [ -n "$LOCALAPPDATA_WIN" ] || { echo "cannot read %LOCALAPPDATA% via cmd.exe (WSL interop off?)" >&2; exit 2; }
 LAD="$(wslpath -u "$LOCALAPPDATA_WIN")"

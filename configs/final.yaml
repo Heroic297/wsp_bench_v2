@@ -1,11 +1,14 @@
 # FINAL comparison on the TEST pool. Do not edit after freezing PREREG.md.
 # 1) fill in PREREG.md from the pilot, 2) python -m wsp2 freeze, 3) paste the hash below,
-# 4) commit, 5) run. The CLI refuses to run if the hash does not match the file.
+# 4) on the execution machine: python -m wsp2 bank --config configs/final.yaml --manifest results/final_bank_manifest.json
+#    (clean-target training is not bit-reproducible across CPUs, so the bank is built once and pinned),
+# 5) commit the manifest, 6) run. The CLI refuses to run if the PREREG hash or any episode digest differs.
 title: "wsp_bench v2 final comparison (test pool)"
 pool: test
 prereg: PREREG.md
 prereg_sha256: "PASTE_HASH_FROM_wsp2_freeze"
 cache: cache
+bank_manifest: results/final_bank_manifest.json
 results: results/final
 workers: 4
 reps: 1

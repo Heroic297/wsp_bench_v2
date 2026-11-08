@@ -122,14 +122,16 @@ W python -m wsp2 hwprobe
 W cat hwprobe.json
 ```
 
-### Step 3: reproduce calibration on CPU (no model calls, a few minutes to an hour)
+### Step 3: reproduce calibration on CPU (no model calls; about 20 hours on the MSI laptop)
 ```text
 W bg calib python -m wsp2 run --config configs/calibration_laptop.yaml --editors configs/editors.scripted.yaml
 W tail -3 logs/calib.log                                 # repeat until it prints "... cells done"
 W python scripts/compare_calibration.py results/calibration_laptop
 ```
 Your laptop's CPU kernels may not match the sandbox exactly, so small differences are
-expected. Report every FLAG row. Do not try to fix them.
+expected. Report every FLAG row. Do not try to fix them. (Phase 0 result: the laptop admits 56
+dev episodes, not 57, and clean-target accuracies shift slightly; the aggregate rows agree within
+about 0.03. From then on `results/calibration_laptop` is the reference for runs on the laptop.)
 
 ### Step 4: lock down the editor channel and pass the canary (gate)
 In PowerShell, list the editor home's tools and disable every one, including `memory`:
@@ -143,6 +145,11 @@ $hx = "$env:LOCALAPPDATA\hermes\bin\hermes.exe"
 & $hx chat --help                 # find how to choose the model and the reasoning effort
 Remove-Item Env:HERMES_HOME
 ```
+Also set `display.final_response_markdown: raw` in `$env:HERMES_HOME\config.yaml`. The default
+(`strip`) deletes code fences from the reply, and the harness needs them. If the editor home
+reports "no dependency environment", run `hermes.exe pm repair` with `HERMES_HOME` set; if that
+fails on a long path, enable Windows long paths (`LongPathsEnabled=1`, needs admin).
+
 Find the exact GPT-6.1 Sol model id on the `openai-codex` provider and how to set reasoning
 effort. Set effort to high if the provider exposes it. Record both in `PREREG.md`
 section 2, which is still a draft at this point. Then, in WSL2:
@@ -204,12 +211,45 @@ Do not continue past this point.
 
 ---
 
+## Part D: Sol pilot (after Phase 0 review)
+
+Paste into Hermes on the laptop (any orchestrator model):
+
+````text
+You are the orchestrator for the wsp_bench v2 Sol pilot on this laptop. Same setup and the same
+hard rules as Phase 0 (docs/HERMES_RUNBOOK.md, Part B): you run commands and report; you never
+write editor replies, transcripts, scores or anything under cache/; editor turns go only through
+scripts/hermes_editor_win.sh; no push to main, no force-push, nothing public, no money.
+W = wsl.exe -d Ubuntu -- /home/oweng/wsp_bench_v2/scripts/in_env.sh
+
+1. Make sure the hidden keepalive (wsl.exe -d Ubuntu -- sleep infinity) is running.
+   W bash -c 'git checkout main && git pull --ff-only && python -m pytest -q'   (expect 12 passed)
+2. Confirm %LOCALAPPDATA%\hermes-wspeditor\config.yaml still has display.final_response_markdown: raw
+   and `tools list` there shows nothing enabled. Then re-run the gate:
+   W python scripts/editor_canary.py --editors configs/editors.hermes_sol.yaml --editor sol_hermes_win
+   It must print "pass": true. If not, stop and report.
+3. W bg pilot python -m wsp2 run --config configs/pilot.yaml --editors configs/editors.hermes_sol.yaml --only sol_hermes_win
+   Poll with  W tail -5 logs/pilot.log  and  W bash -c 'find results/pilot -name score.json | wc -l'
+   (24 cells: 12 episodes x k0, k8; roughly 300 Sol replies). If a ChatGPT usage cap stops it,
+   wait and start the same command again; finished cells are skipped. Do not change the config.
+   In parallel, score the reference editors on the same episodes (CPU only, no model calls),
+   so the pilot report has paired baselines for the power calculation:
+   W bg pilotref python -m wsp2 run --config configs/pilot.yaml --editors configs/editors.scripted.yaml --only noop oracle heuristic_suite structured_search es grad_matched
+4. W python -m wsp2 report --results results/pilot
+   W bash -c 'grep -h audit_flags -r results/pilot --include=score.json'
+5. W bash -c 'git checkout -b runs/laptop-pilot && git add -f results/pilot/report logs/pilot.log logs/pilotref.log && git commit -m "Sol pilot from laptop" && git push -u origin runs/laptop-pilot'
+6. Report: the editor x arm table from results/pilot/report/report.md verbatim, every audit flag,
+   every editor error or retry in logs/pilot.log, total wall time, and any usage-cap pauses. STOP.
+````
+
+---
+
 ## Later phases (not part of Phase 0; run only after review)
 
 | Phase | Command (via `W`) | Sol replies (approx.) |
 |---|---|---|
-| Sol pilot | `bg pilot python -m wsp2 run --config configs/pilot.yaml --editors configs/editors.hermes_sol.yaml --only sol_hermes_win` | about 300 |
-| Freeze | fill in the `PREREG.md` TBDs, then `python -m wsp2 freeze`, and paste the hash into `configs/final.yaml` | 0 |
+| Sol pilot | Part D above | about 300 |
+| Freeze | fill in the `PREREG.md` TBDs, `python -m wsp2 freeze`, paste the hash into `configs/final.yaml`, then build and pin the test bank on the laptop: `python -m wsp2 bank --config configs/final.yaml --manifest results/final_bank_manifest.json` | 0 |
 | Final (Sol) | `bg final python -m wsp2 run --config configs/final.yaml --editors configs/editors.hermes_sol.yaml --only sol_hermes_win` | thousands; multi-day under Plus caps |
 | Other contenders | the same frozen config, with their adapters in `configs/editors.yaml` | paid; needs approval |
 

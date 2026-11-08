@@ -25,7 +25,10 @@ reported only as reference lines, never ranked with the contenders.
 
 ## 3. Episodes
 
-Pool: test (seeds derived from this file's hash). Targets: digits_mlp, teacher_mlp, modp_tf.
+Pool: test (seeds derived from this file's hash). The test bank is built once on the execution
+machine and pinned by a content-hash manifest (`results/final_bank_manifest.json`); every editor
+runs against exactly those episodes. Phase 0 showed clean-target training differs slightly across
+CPUs (dev pool: 56 vs 57 episodes admitted, every clean accuracy shifted in the 3rd decimal). Targets: digits_mlp, teacher_mlp, modp_tf.
 Clean seeds per target: TBD (from section 6). Fault families: unit_permute, sign_flip,
 dead_units, rank1_spike, layer_noise (+ head_perm, qk_flip for modp_tf); one single-fault
 episode per family per clean seed, plus 2 compound episodes per clean seed. Practice-gap

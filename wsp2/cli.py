@@ -17,7 +17,7 @@ from pathlib import Path
 import yaml
 
 from . import hwprobe
-from .bank import file_sha256, materialize, plan_bank
+from .bank import check_manifest, file_sha256, materialize, plan_bank, write_manifest
 from .episode import Arm
 from .report import build
 from .runner import collect, run_matrix
@@ -47,6 +47,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("hwprobe")
     b = sub.add_parser("bank"); b.add_argument("--config", required=True)
+    b.add_argument("--manifest", help="write a content-hash manifest of the admitted bank to this path")
     r = sub.add_parser("run"); r.add_argument("--config", required=True); r.add_argument("--editors", required=True)
     r.add_argument("--only", nargs="*"); r.add_argument("--limit", type=int)
     r.add_argument("--arms", nargs="*")
@@ -70,11 +71,19 @@ def main(argv=None):
             ok += e is not None
             print(f"{s.id:60s} {'gap=%.3f' % e['meta']['practice_gap'] if e else 'SKIPPED'}")
         print(f"{ok}/{len(specs)} episodes admitted")
+        if a.manifest:
+            adm = [s for s in specs if materialize(s, cfg.get("cache", "cache")) is not None]
+            write_manifest(adm, cfg.get("cache", "cache"), a.manifest)
+            print("manifest:", json.loads(Path(a.manifest).read_text())["bank_sha256"], "->", a.manifest)
     elif a.cmd == "run":
         cfg, eds = _load(a.config), _load(a.editors)["editors"]
         if a.only:
             eds = {k: v for k, v in eds.items() if k in a.only}
         specs = [s for s in _specs(cfg) if materialize(s, cfg.get("cache", "cache")) is not None]
+        if cfg.get("bank_manifest"):
+            check_manifest(specs, cfg.get("cache", "cache"), cfg["bank_manifest"])
+        elif cfg["pool"] == "test":
+            sys.exit("test pool requires bank_manifest in the config (python -m wsp2 bank --manifest ...)")
         if a.limit:
             specs = specs[: a.limit]
         arms = [Arm.from_dict(x) for x in cfg["arms"]]
