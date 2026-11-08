@@ -1,48 +1,78 @@
 {
  "model": "Qwen/Qwen3.5-0.8B",
- "load_s": 22.6,
+ "load_s": 6.4,
  "vram_gb": 1.42,
  "editable_tensors": 204,
  "export_s": 1.5,
- "arc_clean": 0.45,
- "gen_s": 14.3,
- "gen_tok_per_s": 285.8,
- "gsm8k_correct": 0,
- "hit_limit": 8,
- "arc_restored": 0.45,
+ "arc_clean": 0.57,
+ "gen_think": {
+  "max_new_tokens": 2048,
+  "s": 59.6,
+  "tok_per_s": 274.9,
+  "gsm8k_correct": 1,
+  "n": 8,
+  "hit_limit": 8
+ },
+ "gen_nothink": {
+  "max_new_tokens": 512,
+  "s": 14.9,
+  "tok_per_s": 189.7,
+  "gsm8k_correct": 4,
+  "n": 8,
+  "hit_limit": 2
+ },
+ "rank1_spike_effective_severity": 16,
+ "sign_flip_effective_severity": null,
+ "head_scale_effective_severity": 0.25,
+ "arc_restored": 0.57,
  "store_roundtrip_max_abs_err": 2.9802322387695312e-08,
- "rank1_severity_sweep": [
-  {
-   "severity": 0.5,
-   "layer": 11,
-   "arc": 0.45
-  },
-  {
-   "severity": 1,
-   "layer": 11,
-   "arc": 0.45
-  },
-  {
-   "severity": 2,
-   "layer": 11,
-   "arc": 0.45
-  },
-  {
-   "severity": 4,
-   "layer": 11,
-   "arc": 0.4666666666666667
-  },
-  {
-   "severity": 8,
-   "layer": 11,
-   "arc": 0.4
-  },
-  {
-   "severity": 16,
-   "layer": 11,
-   "arc": 0.3333333333333333
-  }
- ],
- "rank1_effective_severity": null,
+ "severity_sweeps": {
+  "rank1_spike": [
+   {
+    "severity": 1,
+    "layer": 11,
+    "arc": 0.57
+   },
+   {
+    "severity": 4,
+    "layer": 11,
+    "arc": 0.54
+   },
+   {
+    "severity": 16,
+    "layer": 11,
+    "arc": 0.39
+   }
+  ],
+  "sign_flip": [
+   {
+    "severity": 1,
+    "layer": 12,
+    "arc": 0.595
+   },
+   {
+    "severity": 2,
+    "layer": 12,
+    "arc": 0.59
+   },
+   {
+    "severity": 4,
+    "layer": 12,
+    "arc": 0.57
+   },
+   {
+    "severity": 8,
+    "layer": 12,
+    "arc": 0.595
+   }
+  ],
+  "head_scale": [
+   {
+    "severity": 0.25,
+    "layer": 11,
+    "arc": 0.465
+   }
+  ]
+ },
  "ok": true
 }

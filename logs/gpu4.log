@@ -1,55 +1,104 @@
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 243/426 [00:00<00:00, 2419.07it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 2456.06it/s]
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [01:00<01:00, 60.18s/it]Fetching 2 files: 100%|██████████| 2/2 [01:13<00:00, 32.43s/it]Fetching 2 files: 100%|██████████| 2/2 [01:13<00:00, 36.59s/it]
-Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 8124.32it/s]
 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
 [transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
 {
  "model": "Qwen/Qwen3.5-4B",
- "load_s": 78.0,
+ "load_s": 10.6,
  "vram_gb": 7.93,
  "editable_tensors": 272,
- "export_s": 18.3,
- "arc_clean": 0.6166666666666667,
- "gen_s": 23.4,
- "gen_tok_per_s": 175.3,
- "gsm8k_correct": 0,
- "hit_limit": 8,
- "arc_restored": 0.6166666666666667,
+ "export_s": 20.5,
+ "arc_clean": 0.74,
+ "gen_think": {
+  "max_new_tokens": 2048,
+  "s": 92.6,
+  "tok_per_s": 154.1,
+  "gsm8k_correct": 1,
+  "n": 8,
+  "hit_limit": 5
+ },
+ "gen_nothink": {
+  "max_new_tokens": 512,
+  "s": 21.2,
+  "tok_per_s": 132.2,
+  "gsm8k_correct": 7,
+  "n": 8,
+  "hit_limit": 2
+ },
+ "rank1_spike_effective_severity": 64,
+ "sign_flip_effective_severity": null,
+ "head_scale_effective_severity": 2,
+ "arc_restored": 0.74,
  "store_roundtrip_max_abs_err": 2.9802322387695312e-08,
- "rank1_severity_sweep": [
-  {
-   "severity": 0.5,
-   "layer": 14,
-   "arc": 0.6
-  },
-  {
-   "severity": 1,
-   "layer": 14,
-   "arc": 0.6333333333333333
-  },
-  {
-   "severity": 2,
-   "layer": 14,
-   "arc": 0.6333333333333333
-  },
-  {
-   "severity": 4,
-   "layer": 14,
-   "arc": 0.6166666666666667
-  },
-  {
-   "severity": 8,
-   "layer": 14,
-   "arc": 0.65
-  },
-  {
-   "severity": 16,
-   "layer": 14,
-   "arc": 0.6833333333333333
-  }
- ],
- "rank1_effective_severity": null,
+ "severity_sweeps": {
+  "rank1_spike": [
+   {
+    "severity": 1,
+    "layer": 14,
+    "arc": 0.75
+   },
+   {
+    "severity": 4,
+    "layer": 14,
+    "arc": 0.75
+   },
+   {
+    "severity": 16,
+    "layer": 14,
+    "arc": 0.7
+   },
+   {
+    "severity": 64,
+    "layer": 14,
+    "arc": 0.39
+   }
+  ],
+  "sign_flip": [
+   {
+    "severity": 1,
+    "layer": 16,
+    "arc": 0.74
+   },
+   {
+    "severity": 2,
+    "layer": 16,
+    "arc": 0.73
+   },
+   {
+    "severity": 4,
+    "layer": 16,
+    "arc": 0.73
+   },
+   {
+    "severity": 8,
+    "layer": 16,
+    "arc": 0.725
+   }
+  ],
+  "head_scale": [
+   {
+    "severity": 0.25,
+    "layer": 15,
+    "arc": 0.725
+   },
+   {
+    "severity": 0.5,
+    "layer": 15,
+    "arc": 0.74
+   },
+   {
+    "severity": 1,
+    "layer": 15,
+    "arc": 0.73
+   },
+   {
+    "severity": 2,
+    "layer": 15,
+    "arc": 0.615
+   }
+  ]
+ },
  "ok": true
 }
